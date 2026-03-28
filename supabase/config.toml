@@ -1,0 +1,17 @@
+project_id = "your-project-id"
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[auth]
+enabled = true
+
+[storage]
+enabled = true
+
+[edge_runtime]
+enabled = true
+
+[functions.server]
+verify_jwt = false

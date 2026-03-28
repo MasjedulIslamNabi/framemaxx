@@ -1,0 +1,186 @@
+2026-03-28T05:52:52.036701427Z ==> Cloning from https://github.com/MasjedulIslamNabi/FrameMaxx
+2026-03-28T05:52:53.053160706Z ==> Checking out commit 5f5a91ba7427de857803d2b03e5ff54c9b98ad13 in branch main
+2026-03-28T05:52:55.17531666Z ==> Using Node.js version 22.22.0 (default)
+2026-03-28T05:52:55.213370917Z ==> Docs on specifying a Node.js version: https://render.com/docs/node-version
+2026-03-28T05:52:57.352489006Z ==> Running build command 'yarn install; yarn build'...
+2026-03-28T05:52:57.633317221Z yarn install v1.22.22
+2026-03-28T05:52:57.660060707Z info No lockfile found.
+2026-03-28T05:52:57.665106665Z [1/4] Resolving packages...
+2026-03-28T05:53:06.638860915Z [2/4] Fetching packages...
+2026-03-28T05:53:38.116215715Z [3/4] Linking dependencies...
+2026-03-28T05:53:38.11676469Z warning " > @emotion/react@11.14.0" has unmet peer dependency "react@>=16.8.0".
+2026-03-28T05:53:38.11678955Z warning "@emotion/react > @emotion/use-insertion-effect-with-fallbacks@1.2.0" has unmet peer dependency "react@>=16.8.0".
+2026-03-28T05:53:38.117273384Z warning " > @emotion/styled@11.14.1" has unmet peer dependency "react@>=16.8.0".
+2026-03-28T05:53:38.117370577Z warning " > @mui/icons-material@7.3.5" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.117594483Z warning " > @mui/material@7.3.5" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.117601453Z warning " > @mui/material@7.3.5" has unmet peer dependency "react-dom@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.117692665Z warning "@mui/material > react-transition-group@4.4.5" has unmet peer dependency "react@>=16.6.0".
+2026-03-28T05:53:38.117718926Z warning "@mui/material > react-transition-group@4.4.5" has unmet peer dependency "react-dom@>=16.6.0".
+2026-03-28T05:53:38.117758547Z warning "@mui/material > @mui/utils@7.3.9" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.117801138Z warning "@mui/material > @types/react-transition-group@4.4.12" has unmet peer dependency "@types/react@*".
+2026-03-28T05:53:38.118046835Z warning "@mui/material > @mui/system@7.3.9" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.118058045Z warning "@mui/material > @mui/system > @mui/private-theming@7.3.9" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.118198019Z warning "@mui/material > @mui/system > @mui/styled-engine@7.3.9" has unmet peer dependency "react@^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.11822307Z warning " > @radix-ui/react-accordion@1.2.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118265251Z warning " > @radix-ui/react-accordion@1.2.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118297582Z warning "@radix-ui/react-accordion > @radix-ui/react-compose-refs@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118306342Z warning "@radix-ui/react-accordion > @radix-ui/react-direction@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118349324Z warning "@radix-ui/react-accordion > @radix-ui/react-id@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118370124Z warning "@radix-ui/react-accordion > @radix-ui/react-primitive@2.0.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118406655Z warning "@radix-ui/react-accordion > @radix-ui/react-primitive@2.0.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118414775Z warning "@radix-ui/react-accordion > @radix-ui/react-collection@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118445996Z warning "@radix-ui/react-accordion > @radix-ui/react-collection@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118464267Z warning "@radix-ui/react-accordion > @radix-ui/react-use-controllable-state@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118500708Z warning " > @radix-ui/react-slot@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118505238Z warning "@radix-ui/react-avatar > @radix-ui/react-use-callback-ref@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118540969Z warning " > @radix-ui/react-collapsible@1.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118543779Z warning " > @radix-ui/react-collapsible@1.1.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11857302Z warning "@radix-ui/react-accordion > @radix-ui/react-context@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11857793Z warning "@radix-ui/react-checkbox > @radix-ui/react-presence@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11859964Z warning "@radix-ui/react-checkbox > @radix-ui/react-presence@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118643321Z warning "@radix-ui/react-avatar > @radix-ui/react-use-layout-effect@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118683703Z warning " > @radix-ui/react-alert-dialog@1.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118686783Z warning " > @radix-ui/react-alert-dialog@1.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118709713Z warning " > @radix-ui/react-dialog@1.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118740274Z warning " > @radix-ui/react-dialog@1.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118768995Z warning "@radix-ui/react-popover > react-remove-scroll@2.7.2" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118771385Z warning "@radix-ui/react-popover > @radix-ui/react-focus-guards@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118791196Z warning "@radix-ui/react-hover-card > @radix-ui/react-dismissable-layer@1.1.5" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118795666Z warning "@radix-ui/react-hover-card > @radix-ui/react-dismissable-layer@1.1.5" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118828957Z warning "@radix-ui/react-alert-dialog > @radix-ui/react-dialog > react-remove-scroll > react-remove-scroll-bar@2.3.8" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.118871498Z warning "@radix-ui/react-hover-card > @radix-ui/react-portal@1.1.4" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118885618Z warning "@radix-ui/react-hover-card > @radix-ui/react-portal@1.1.4" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118914129Z warning "@radix-ui/react-alert-dialog > @radix-ui/react-dialog > react-remove-scroll > use-callback-ref@1.3.3" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118918639Z warning "@radix-ui/react-alert-dialog > @radix-ui/react-dialog > react-remove-scroll > use-sidecar@1.1.3" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11894616Z warning "@radix-ui/react-alert-dialog > @radix-ui/react-dialog > @radix-ui/react-dismissable-layer > @radix-ui/react-use-escape-keydown@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11896891Z warning "@radix-ui/react-popover > @radix-ui/react-focus-scope@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.118973461Z warning "@radix-ui/react-popover > @radix-ui/react-focus-scope@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119030172Z warning "@radix-ui/react-alert-dialog > @radix-ui/react-dialog > react-remove-scroll > react-style-singleton@2.2.3" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119034072Z warning " > @radix-ui/react-aspect-ratio@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119036192Z warning " > @radix-ui/react-aspect-ratio@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119058813Z warning " > @radix-ui/react-avatar@1.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119083244Z warning " > @radix-ui/react-avatar@1.1.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119085614Z warning " > @radix-ui/react-checkbox@1.1.4" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119117135Z warning " > @radix-ui/react-checkbox@1.1.4" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119122305Z warning "@radix-ui/react-checkbox > @radix-ui/react-use-size@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119166186Z warning "@radix-ui/react-checkbox > @radix-ui/react-use-previous@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119195017Z warning " > @radix-ui/react-context-menu@2.2.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119199747Z warning " > @radix-ui/react-context-menu@2.2.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119238198Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu@2.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119240838Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu@2.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119262319Z warning "@radix-ui/react-menubar > @radix-ui/react-roving-focus@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119269109Z warning "@radix-ui/react-menubar > @radix-ui/react-roving-focus@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11930392Z warning "@radix-ui/react-hover-card > @radix-ui/react-popper@1.2.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.11930909Z warning "@radix-ui/react-hover-card > @radix-ui/react-popper@1.2.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119353771Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu > @radix-ui/react-popper > @radix-ui/react-use-rect@1.1.0" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119367361Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu > @radix-ui/react-popper > @floating-ui/react-dom@2.1.8" has unmet peer dependency "react@>=16.8.0".
+2026-03-28T05:53:38.119369672Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu > @radix-ui/react-popper > @floating-ui/react-dom@2.1.8" has unmet peer dependency "react-dom@>=16.8.0".
+2026-03-28T05:53:38.119403453Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu > @radix-ui/react-popper > @radix-ui/react-arrow@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119408183Z warning "@radix-ui/react-context-menu > @radix-ui/react-menu > @radix-ui/react-popper > @radix-ui/react-arrow@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119436343Z warning " > @radix-ui/react-dropdown-menu@2.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119441574Z warning " > @radix-ui/react-dropdown-menu@2.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119467784Z warning " > @radix-ui/react-hover-card@1.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119471635Z warning " > @radix-ui/react-hover-card@1.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119508216Z warning " > @radix-ui/react-label@2.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119512456Z warning " > @radix-ui/react-label@2.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119533656Z warning " > @radix-ui/react-menubar@1.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119550507Z warning " > @radix-ui/react-menubar@1.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119557727Z warning " > @radix-ui/react-navigation-menu@1.2.5" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119569117Z warning " > @radix-ui/react-navigation-menu@1.2.5" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119603378Z warning "@radix-ui/react-navigation-menu > @radix-ui/react-visually-hidden@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119608118Z warning "@radix-ui/react-navigation-menu > @radix-ui/react-visually-hidden@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119644769Z warning " > @radix-ui/react-popover@1.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119700301Z warning " > @radix-ui/react-popover@1.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119717101Z warning " > @radix-ui/react-progress@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119720611Z warning " > @radix-ui/react-progress@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119730582Z warning " > @radix-ui/react-radio-group@1.2.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119777813Z warning " > @radix-ui/react-radio-group@1.2.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119787643Z warning " > @radix-ui/react-scroll-area@1.2.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119791273Z warning " > @radix-ui/react-scroll-area@1.2.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119819274Z warning " > @radix-ui/react-select@2.1.6" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119823014Z warning " > @radix-ui/react-select@2.1.6" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119880106Z warning " > @radix-ui/react-separator@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119886056Z warning " > @radix-ui/react-separator@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119893726Z warning " > @radix-ui/react-slider@1.2.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119898166Z warning " > @radix-ui/react-slider@1.2.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119917297Z warning " > @radix-ui/react-switch@1.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119922147Z warning " > @radix-ui/react-switch@1.1.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119968208Z warning " > @radix-ui/react-tabs@1.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.119972418Z warning " > @radix-ui/react-tabs@1.1.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120003139Z warning " > @radix-ui/react-toggle-group@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120007299Z warning " > @radix-ui/react-toggle-group@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.12003735Z warning " > @radix-ui/react-toggle@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.12004152Z warning " > @radix-ui/react-toggle@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120082401Z warning " > @radix-ui/react-tooltip@1.1.8" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120086521Z warning " > @radix-ui/react-tooltip@1.1.8" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120100742Z warning " > cmdk@1.1.1" has unmet peer dependency "react@^18 || ^19 || ^19.0.0-rc".
+2026-03-28T05:53:38.120107972Z warning " > cmdk@1.1.1" has unmet peer dependency "react-dom@^18 || ^19 || ^19.0.0-rc".
+2026-03-28T05:53:38.120129602Z warning "cmdk > @radix-ui/react-id@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120171064Z warning "cmdk > @radix-ui/react-dialog@1.1.15" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120185314Z warning "cmdk > @radix-ui/react-dialog@1.1.15" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120192864Z warning "cmdk > @radix-ui/react-primitive@2.1.4" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120206825Z warning "cmdk > @radix-ui/react-primitive@2.1.4" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120236725Z warning "cmdk > @radix-ui/react-compose-refs@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120265346Z warning "cmdk > @radix-ui/react-id > @radix-ui/react-use-layout-effect@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120295157Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-slot@1.2.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120300457Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-portal@1.1.9" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120302707Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-portal@1.1.9" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120338808Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-context@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120362949Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-presence@1.1.5" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.1203878Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-presence@1.1.5" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.12040342Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-primitive@2.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120424431Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-primitive@2.1.3" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120429291Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-focus-scope@1.1.7" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120434141Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-focus-scope@1.1.7" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120493672Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-focus-guards@1.1.3" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120519143Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-dismissable-layer@1.1.11" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120524173Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-dismissable-layer@1.1.11" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120564965Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-use-controllable-state@1.2.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120567675Z warning "cmdk > @radix-ui/react-primitive > @radix-ui/react-slot@1.2.4" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120598175Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-focus-scope > @radix-ui/react-use-callback-ref@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120601926Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-dismissable-layer > @radix-ui/react-use-escape-keydown@1.1.1" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120638907Z warning "cmdk > @radix-ui/react-dialog > @radix-ui/react-use-controllable-state > @radix-ui/react-use-effect-event@0.0.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120683618Z warning " > embla-carousel-react@8.6.0" has unmet peer dependency "react@^16.8.0 || ^17.0.1 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120809131Z warning " > input-otp@1.4.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120812011Z warning " > input-otp@1.4.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.120840422Z warning " > lucide-react@0.487.0" has unmet peer dependency "react@^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.120888823Z warning " > next-themes@0.4.6" has unmet peer dependency "react@^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc".
+2026-03-28T05:53:38.120891634Z warning " > next-themes@0.4.6" has unmet peer dependency "react-dom@^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc".
+2026-03-28T05:53:38.121102789Z warning " > react-day-picker@8.10.1" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0".
+2026-03-28T05:53:38.12112766Z warning " > react-dnd@16.0.1" has unmet peer dependency "react@>= 16.14".
+2026-03-28T05:53:38.121165471Z warning " > react-hook-form@7.55.0" has unmet peer dependency "react@^16.8.0 || ^17 || ^18 || ^19".
+2026-03-28T05:53:38.121279064Z warning " > react-popper@2.3.0" has unmet peer dependency "react@^16.8.0 || ^17 || ^18".
+2026-03-28T05:53:38.121281684Z warning " > react-popper@2.3.0" has unmet peer dependency "react-dom@^16.8.0 || ^17 || ^18".
+2026-03-28T05:53:38.121316535Z warning " > react-resizable-panels@2.1.7" has unmet peer dependency "react@^16.14.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.121340196Z warning " > react-resizable-panels@2.1.7" has unmet peer dependency "react-dom@^16.14.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.121345016Z warning " > react-router@7.13.0" has unmet peer dependency "react@>=18".
+2026-03-28T05:53:38.121373787Z warning " > react-slick@0.31.0" has unmet peer dependency "react@^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.121378677Z warning " > react-slick@0.31.0" has unmet peer dependency "react-dom@^0.14.0 || ^15.0.1 || ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.121409928Z warning " > recharts@2.15.2" has unmet peer dependency "react@^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.121415298Z warning " > recharts@2.15.2" has unmet peer dependency "react-dom@^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.121452999Z warning "recharts > react-smooth@4.0.4" has unmet peer dependency "react@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.121455649Z warning "recharts > react-smooth@4.0.4" has unmet peer dependency "react-dom@^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0".
+2026-03-28T05:53:38.12151164Z warning " > sonner@2.0.3" has unmet peer dependency "react@^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.121536391Z warning " > sonner@2.0.3" has unmet peer dependency "react-dom@^18.0.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.121555222Z warning " > vaul@1.1.2" has unmet peer dependency "react@^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:53:38.121576262Z warning " > vaul@1.1.2" has unmet peer dependency "react-dom@^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc".
+2026-03-28T05:54:03.594894583Z [4/4] Building fresh packages...
+2026-03-28T05:54:03.697002292Z success Saved lockfile.
+2026-03-28T05:54:03.700792546Z Done in 66.07s.
+2026-03-28T05:54:03.951506583Z yarn run v1.22.22
+2026-03-28T05:54:03.978356531Z $ vite build
+2026-03-28T05:54:04.275157536Z vite v6.3.5 building for production...
+2026-03-28T05:54:04.331211847Z ✓ 0 modules transformed.
+2026-03-28T05:54:04.335389102Z ✗ Build failed in 30ms
+2026-03-28T05:54:04.335435124Z error during build:
+2026-03-28T05:54:04.335452704Z [vite:build-html] Failed to resolve /src/main.tsx from /opt/render/project/src/index.html
+2026-03-28T05:54:04.335459124Z file: /opt/render/project/src/index.html
+2026-03-28T05:54:04.335463715Z     at file:///opt/render/project/src/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:36310:29
+2026-03-28T05:54:04.335466835Z     at async Promise.all (index 0)
+2026-03-28T05:54:04.335470585Z     at async Object.handler (file:///opt/render/project/src/node_modules/vite/dist/node/chunks/dep-DBxKXgDP.js:36507:11)
+2026-03-28T05:54:04.335473745Z     at async transform (file:///opt/render/project/src/node_modules/rollup/dist/es/shared/node-entry.js:21316:16)
+2026-03-28T05:54:04.335477685Z     at async ModuleLoader.addModuleSource (file:///opt/render/project/src/node_modules/rollup/dist/es/shared/node-entry.js:21544:36)
+2026-03-28T05:54:04.362134458Z error Command failed with exit code 1.
+2026-03-28T05:54:04.362187099Z info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+2026-03-28T05:54:04.409717717Z ==> Build failed 😞
+2026-03-28T05:54:04.409736057Z ==> Common ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys

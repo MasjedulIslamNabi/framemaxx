@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FrameMaxx — Innovative marketing solutions for the next generation of brands. Videography, ads, social media, web development & logo design." />
+  <title>FrameMaxx | Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="FrameMaxx home">
+        <img src="pictures/logo.png" alt="FrameMaxx logo" class="nav-logo-img" />
+        <span class="nav-logo-text">Frame<span class="gold">Maxx</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu" role="list">
+        <li><a href="index.html"    class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="services.html" class="nav-link" id="nav-services">Services</a></li>
+        <li><a href="about.html"    class="nav-link" id="nav-about">About</a></li>
+        <li><a href="contact.html"  class="nav-link" id="nav-contact">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-nav" id="cta-nav">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Now Accepting New Clients
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Scale Your Brand</span>
+        <span class="hero-title-line hero-title-gold">To The Maxx</span>
+      </h1>
+      <p class="hero-subtitle">
+        Innovative marketing solutions for the next generation of brands.<br />
+        From cinematic videography to full-scale social media domination —
+        <strong>let's scale together.</strong>
+      </p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary" id="hero-cta-services">Explore Services</a>
+        <a href="contact.html"  class="btn btn-ghost"   id="hero-cta-contact">Book a Free Call</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Agency statistics">
+        <div class="stat" role="listitem">
+          <span class="stat-number" data-target="150" id="stat-clients">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat" role="listitem">
+          <span class="stat-number" data-target="500" id="stat-projects">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat" role="listitem">
+          <span class="stat-number" data-target="98" id="stat-satisfaction">0</span><span class="stat-plus">%</span>
+          <span class="stat-label">Satisfaction Rate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANIMATED METRICS DASHBOARD (replaces logo_detailed) -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="metrics-card">
+        <div class="metrics-header">
+          <div class="metrics-dot metrics-dot--green"></div>
+          <div class="metrics-dot metrics-dot--yellow"></div>
+          <div class="metrics-dot metrics-dot--red"></div>
+          <span class="metrics-title">Campaign Performance</span>
+        </div>
+        <div class="metrics-body">
+          <div class="metric-row">
+            <span class="metric-label">ROI</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar" style="--pct:82%"></div>
+            </div>
+            <span class="metric-val metric-val--up">+320%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Reach</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar" style="--pct:67%"></div>
+            </div>
+            <span class="metric-val metric-val--up">+180K</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Revenue</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar" style="--pct:90%"></div>
+            </div>
+            <span class="metric-val metric-val--up">+60%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">CTR</span>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar" style="--pct:55%"></div>
+            </div>
+            <span class="metric-val metric-val--up">+14.2%</span>
+          </div>
+        </div>
+        <div class="metrics-footer">
+          <div class="metrics-badge">
+            <span class="metrics-badge-icon">📈</span>
+            <span>Overall Growth <strong>+240%</strong></span>
+          </div>
+          <span class="metrics-period">Last 90 days</span>
+        </div>
+
+        <!-- Floating mini-cards -->
+        <div class="float-card float-card--1">
+          <span class="float-card-icon">🎯</span>
+          <div>
+            <strong>Ads Live</strong>
+            <span>12 active</span>
+          </div>
+        </div>
+        <div class="float-card float-card--2">
+          <span class="float-card-icon">⚡</span>
+          <div>
+            <strong>Conversions</strong>
+            <span>4.8k this week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#services-preview" class="scroll-indicator" aria-label="Scroll down">
+      <span class="scroll-dot"></span>
+    </a>
+  </section>
+
+  <!-- ===== TICKER ===== -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span>Videography</span><span class="ticker-sep">✦</span>
+      <span>Ad Creation</span><span class="ticker-sep">✦</span>
+      <span>Social Media</span><span class="ticker-sep">✦</span>
+      <span>Web Development</span><span class="ticker-sep">✦</span>
+      <span>Logo Design</span><span class="ticker-sep">✦</span>
+      <span>Brand Strategy</span><span class="ticker-sep">✦</span>
+      <span>Videography</span><span class="ticker-sep">✦</span>
+      <span>Ad Creation</span><span class="ticker-sep">✦</span>
+      <span>Social Media</span><span class="ticker-sep">✦</span>
+      <span>Web Development</span><span class="ticker-sep">✦</span>
+      <span>Logo Design</span><span class="ticker-sep">✦</span>
+      <span>Brand Strategy</span><span class="ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== SERVICES PREVIEW ===== -->
+  <section class="services" id="services-preview" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Offer</span>
+        <h2 id="services-heading" class="section-title">Our <span class="gold">Services</span></h2>
+        <p class="section-desc">Everything your brand needs to dominate the digital landscape — under one roof.</p>
+      </div>
+      <div class="services-grid">
+
+        <article class="service-card" id="svc-video">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <div class="service-icon-bg"></div>
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect x="4" y="16" width="36" height="28" rx="4" stroke="url(#g1)" stroke-width="2.5"/><path d="M40 26l16-10v24L40 30" stroke="url(#g1)" stroke-width="2.5" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="4" y1="16" x2="60" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A84C"/><stop offset="1" stop-color="#F5D48A"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="service-title">Videography</h3>
+          <p class="service-desc">Cinematic-grade video production that tells your brand story and stops the scroll.</p>
+          <a href="services.html#videography" class="service-link" id="link-video">Learn More <span>→</span></a>
+        </article>
+
+        <article class="service-card service-card--featured" id="svc-ads">
+          <div class="service-featured-badge">Most Popular</div>
+          <div class="service-icon-wrap" aria-hidden="true">
+            <div class="service-icon-bg"></div>
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none"><path d="M8 44V20l24 12L8 44z" stroke="url(#g2)" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 32l16 8V24l-16 8z" stroke="url(#g2)" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 32h8M52 28l4 4-4 4" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="g2" x1="8" y1="16" x2="60" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A84C"/><stop offset="1" stop-color="#F5D48A"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="service-title">Ad Creation</h3>
+          <p class="service-desc">High-converting ads engineered with data-driven creative strategy to turn views into revenue.</p>
+          <a href="services.html#ads" class="service-link" id="link-ads">Learn More <span>→</span></a>
+        </article>
+
+        <article class="service-card" id="svc-social">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <div class="service-icon-bg"></div>
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none"><circle cx="14" cy="32" r="8" stroke="url(#g3)" stroke-width="2.5"/><circle cx="50" cy="14" r="8" stroke="url(#g3)" stroke-width="2.5"/><circle cx="50" cy="50" r="8" stroke="url(#g3)" stroke-width="2.5"/><path d="M22 28L42 18M22 36L42 46" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="g3" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A84C"/><stop offset="1" stop-color="#F5D48A"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="service-title">Social Media Managing</h3>
+          <p class="service-desc">Full-service management that builds communities, drives engagement, and grows your following.</p>
+          <a href="services.html#social" class="service-link" id="link-social">Learn More <span>→</span></a>
+        </article>
+
+        <article class="service-card" id="svc-web">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <div class="service-icon-bg"></div>
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none"><rect x="4" y="8" width="56" height="40" rx="4" stroke="url(#g4)" stroke-width="2.5"/><path d="M4 18h56" stroke="url(#g4)" stroke-width="2.5"/><circle cx="13" cy="13" r="2" fill="url(#g4)"/><circle cx="21" cy="13" r="2" fill="url(#g4)"/><path d="M22 52l4-8M42 52l-4-8M18 56h28" stroke="url(#g4)" stroke-width="2.5" stroke-linecap="round"/><path d="M18 30l6 4-6 4M30 38h10" stroke="url(#g4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g4" x1="4" y1="8" x2="60" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A84C"/><stop offset="1" stop-color="#F5D48A"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="service-title">Web Development</h3>
+          <p class="service-desc">Stunning websites for portfolios and businesses that convert visitors into clients.</p>
+          <a href="services.html#web" class="service-link" id="link-web">Learn More <span>→</span></a>
+        </article>
+
+        <article class="service-card" id="svc-logo">
+          <div class="service-icon-wrap" aria-hidden="true">
+            <div class="service-icon-bg"></div>
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none"><path d="M32 8l6 18h18l-14 10 5 18-15-11-15 11 5-18L8 26h18z" stroke="url(#g5)" stroke-width="2.5" stroke-linejoin="round"/><defs><linearGradient id="g5" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A84C"/><stop offset="1" stop-color="#F5D48A"/></linearGradient></defs></svg>
+          </div>
+          <h3 class="service-title">Logo Design</h3>
+          <p class="service-desc">Iconic, professional logos that define your brand identity and leave a lasting first impression.</p>
+          <a href="services.html#logo" class="service-link" id="link-logo">Learn More <span>→</span></a>
+        </article>
+
+        <article class="service-card service-card--cta" id="svc-more">
+          <div class="service-more-inner">
+            <div class="service-more-icon" aria-hidden="true">🚀</div>
+            <h3>Ready to grow?</h3>
+            <p>Find the perfect package for your brand and budget.</p>
+            <a href="services.html" class="btn btn-primary" id="link-all-services">View All Services</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUE / PRICING BANNER ===== -->
+  <section class="value-banner" id="value" aria-labelledby="value-heading">
+    <div class="container">
+      <div class="value-inner">
+        <div class="value-quote-mark" aria-hidden="true">"</div>
+        <div class="value-content">
+          <h2 id="value-heading" class="value-title">
+            Premium Marketing. <span class="gold">Prices That Make Sense.</span>
+          </h2>
+          <p class="value-text">
+            We believe world-class marketing shouldn't be reserved for big corporations.
+            At FrameMaxx, you get <strong>agency-grade results at transparent, honest pricing</strong> —
+            no hidden fees, no fluff. Just pure, measurable growth for your brand.
+          </p>
+          <div class="value-pillars" role="list">
+            <div class="value-pillar" role="listitem">
+              <span class="value-pillar-icon" aria-hidden="true">💎</span>
+              <strong>Premium Quality</strong>
+              <span>Pro-level output every time</span>
+            </div>
+            <div class="value-pillar" role="listitem">
+              <span class="value-pillar-icon" aria-hidden="true">💰</span>
+              <strong>Fair Pricing</strong>
+              <span>No bloated agency markups</span>
+            </div>
+            <div class="value-pillar" role="listitem">
+              <span class="value-pillar-icon" aria-hidden="true">📊</span>
+              <strong>Real Results</strong>
+              <span>ROI you can actually see</span>
+            </div>
+            <div class="value-pillar" role="listitem">
+              <span class="value-pillar-icon" aria-hidden="true">🤝</span>
+              <strong>No Long Contracts</strong>
+              <span>Flexible plans, stay because it works</span>
+            </div>
+          </div>
+          <a href="contact.html" class="btn btn-primary" id="value-cta">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="reviews" id="reviews" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Client Reviews</span>
+        <h2 id="reviews-heading" class="section-title">What Our <span class="gold">Clients Say</span></h2>
+        <p class="section-desc">Real results, real stories. Here's what brands are saying about FrameMaxx.</p>
+      </div>
+      <div class="reviews-grid" role="list">
+
+        <article class="review-card" role="listitem" id="review-1">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"FrameMaxx completely transformed our online presence. Our Instagram following tripled in 3 months and our ad campaigns are generating a 4x ROI. Best investment we've made."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">JM</div>
+            <div><cite class="review-name">James Mitchell</cite><span class="review-role">CEO, Pinnacle Ecom</span></div>
+          </footer>
+        </article>
+
+        <article class="review-card review-card--featured" role="listitem" id="review-2">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"The videography team at FrameMaxx is on another level. They produced a brand film that we've used across all platforms — engagement went through the roof. Absolute professionals."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">SR</div>
+            <div><cite class="review-name">Sofia Ramirez</cite><span class="review-role">Founder, Luxe Interiors</span></div>
+          </footer>
+        </article>
+
+        <article class="review-card" role="listitem" id="review-3">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"They built my portfolio website and it looks absolutely stunning. I've already landed 3 new clients from it within the first month. FrameMaxx delivers on every promise."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">KA</div>
+            <div><cite class="review-name">Kevin Adeyemi</cite><span class="review-role">Freelance Photographer</span></div>
+          </footer>
+        </article>
+
+        <article class="review-card" role="listitem" id="review-4">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"We hired FrameMaxx for social media and ad creation. Our monthly revenue grew by 60% in 6 months. Their team is responsive, creative, and genuinely cares about results."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">NP</div>
+            <div><cite class="review-name">Natasha Patel</cite><span class="review-role">Owner, Bloom Boutique</span></div>
+          </footer>
+        </article>
+
+        <article class="review-card" role="listitem" id="review-5">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"FrameMaxx ran our YouTube and Google ad campaigns. Click-through rates went up 320% and we're now the top result for our industry keywords. Incredible team."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">DL</div>
+            <div><cite class="review-name">Daniel Lee</cite><span class="review-role">Director, TechVault Solutions</span></div>
+          </footer>
+        </article>
+
+        <article class="review-card" role="listitem" id="review-6">
+          <div class="review-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="review-text">"I was skeptical at first, but FrameMaxx exceeded every expectation. Our brand now feels premium, and our logo they designed is getting compliments from everyone who sees it."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">AM</div>
+            <div><cite class="review-name">Aisha Mensah</cite><span class="review-role">CEO, Prestige Fitness</span></div>
+          </footer>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner" id="cta-section" aria-label="Call to action">
+    <div class="cta-banner-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="cta-inner">
+        <h2 class="cta-title">Ready to <span class="gold">Scale Together?</span></h2>
+        <p class="cta-text">Book a free 30-minute strategy call. No commitment — just clarity on how FrameMaxx can elevate your brand.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg" id="cta-main">Book Your Free Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="FrameMaxx home">
+            <img src="pictures/logo.png" alt="FrameMaxx logo" class="footer-logo-img" />
+            <span class="nav-logo-text">Frame<span class="gold">Maxx</span></span>
+          </a>
+          <p class="footer-tagline">Innovative marketing solutions for the next generation of brands. Let's scale together.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul role="list">
+              <li><a href="services.html#videography">Videography</a></li>
+              <li><a href="services.html#ads">Ad Creation</a></li>
+              <li><a href="services.html#social">Social Media</a></li>
+              <li><a href="services.html#web">Web Development</a></li>
+              <li><a href="services.html#logo">Logo Design</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul role="list">
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="about.html#process">Our Process</a></li>
+              <li><a href="index.html#reviews">Reviews</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul role="list">
+              <li><a href="mailto:framemaxx26@gmail.com">framemaxx26@gmail.com</a></li>
+              <li><a href="https://wa.me/8801816730348" target="_blank" rel="noopener">WhatsApp Us</a></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span class="footer-year"></span> FrameMaxx. All rights reserved.</p>
+        <p>Built to help brands grow — <span class="gold">Let's scale together.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
