@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Phone, MapPin, Instagram, Send, CheckCircle, AlertCircle, Facebook } from 'lucide-react';
 import { useResponsive } from '../useResponsive';
 import { SEO } from '../SEO';
 import { useContent } from '../context/ContentContext';
+import contactBg from '../../../assets/contact-background.mp4';
 
 // ─────────────────────────────────────────────────────────────
 // Formspree endpoint — receives submissions and forwards to
@@ -67,12 +69,22 @@ export function Contact() {
   const { isTablet } = useResponsive();
   const { content } = useContent();
   const ci = content.contact;
+  const [searchParams] = useSearchParams();
+  const planParam = searchParams.get('plan') || '';
+
+  const getInitialService = () => {
+    if (planParam.includes('social')) return 'Social Media Managing';
+    if (planParam.includes('portfolio') || planParam.includes('business')) return 'Web Development';
+    if (planParam.includes('logo')) return 'Logo Design';
+    return '';
+  };
+
   const [form, setForm] = useState<FormData>({
     fullName: '',
     email: '',
     phone: '',
-    service: '',
-    budget: '',
+    service: getInitialService(),
+    budget: planParam.includes('social') ? '$500 – $1,000' : '',
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -158,51 +170,46 @@ export function Contact() {
         description="Get in touch with FrameMaxx for your video production, ad creation, social media management, web development, logo design, and more. Reach us via WhatsApp, email, or our contact form."
         keywords="FrameMaxx, contact, video production, ad creation, social media management, web development, logo design, inquiry, FrameMaxx website"
       />
-      {/* Page Hero */}
-      <section className="fm-page-hero">
-        <div
-          style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto' }}
-          >
-            <span className="fm-tag">Get In Touch</span>
-            <h1
-              style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: '-1.5px',
-                color: 'var(--fm-text)',
-                marginBottom: 20,
-              }}
-            >
-              Let's Build Something{' '}
-              <span className="fm-gold">Great</span>
-            </h1>
-            <p
-              style={{
-                fontSize: '1.1rem',
-                color: 'var(--fm-muted)',
-                lineHeight: 1.7,
-                maxWidth: 560,
-                margin: '0 auto',
-              }}
-            >
-              Ready to scale? Fill out the form and we'll get back to you within 24 hours — or
-              reach us instantly via WhatsApp.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Contact Content */}
-      <section id="contact" style={{ padding: '80px 0 100px', background: 'var(--fm-bg-2)' }}>
-        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
+      <section
+        id="contact"
+        style={{
+          padding: 'clamp(140px, 16vw, 170px) 0 100px',
+          background: 'var(--fm-bg-2)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Video Background */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.18,
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <source src={contactBg} type="video/mp4" />
+        </video>
+        {/* Gradient overlay for readability */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to bottom, var(--fm-bg-2) 0%, transparent 20%, transparent 80%, var(--fm-bg-2) 100%)',
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 2 }}>
           <div
             style={{
               display: 'grid',
@@ -218,13 +225,11 @@ export function Contact() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
               <h2
+                className="ref-section-title"
                 style={{
-                  fontFamily: 'var(--ff-display)',
-                  fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
-                  fontWeight: 800,
-                  color: 'var(--fm-text)',
-                  marginBottom: 14,
-                  lineHeight: 1.2,
+                  fontSize: 'clamp(2rem, 3.5vw, 2.8rem)',
+                  lineHeight: 1.05,
+                  margin: '0 0 16px',
                 }}
               >
                 Reach Out <span className="fm-gold">Directly</span>

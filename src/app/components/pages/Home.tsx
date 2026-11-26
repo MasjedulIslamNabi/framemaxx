@@ -1,535 +1,1103 @@
-import { useRef, useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { motion, AnimatePresence } from 'motion/react';
+import { MotionValue, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import {
-  Video, Megaphone, Share2, Globe, Sparkles, Rocket,
-  Diamond, CircleDollarSign, BarChart3, Handshake, ArrowRight, Plus, Minus,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  Globe,
+  Megaphone,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Share2,
+  Sparkles,
+  Video,
 } from 'lucide-react';
-import { useResponsive } from '../useResponsive';
 import { SEO } from '../SEO';
+import { HeroTechTicker } from '../HeroTechTicker';
 import { useContent } from '../context/ContentContext';
+import heroWaves from '../../../assets/hero-waves.webp';
+import homeBackgroundVideo from '../../../assets/home-background.mp4';
+import proofSectionBackgroundVideo from '../../../assets/proof-section-background.mp4';
+import videographyImage from '../../../assets/service-videography.webp';
+import advertisingImage from '../../../assets/service-advertising.webp';
+import socialMediaImage from '../../../assets/service-social-media.webp';
+import webDevelopmentImage from '../../../assets/service-web-development.webp';
+import logoDesignImage from '../../../assets/service-logo-design.webp';
+import processDiscoverImage from '../../../assets/process-discover.webp';
+import processDirectImage from '../../../assets/process-direct.webp';
+import processDeliverImage from '../../../assets/process-deliver.webp';
+import closingBackgroundVideo from '../../../assets/closing-background.mp4';
+import servicesShowcaseVideo from '../../../assets/services-showcase.mp4';
+import servicesShowcasePoster from '../../../assets/services-showcase-poster.webp';
+import servicesShowcaseBackgroundVideo from '../../../assets/services-showcase-background.mp4';
+import faqVideo from '../../../assets/faq-video.mp4';
 
-/* ─── Count-up Hook ─── */
-function useCountUp(target: number, duration = 2000) {
-  const [count, setCount] = useState(0);
-  const [started, setStarted] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
+function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setStarted(true); },
-      { threshold: 0.5 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started || target === 0) return;
-    let start: number;
-    const step = (ts: number) => {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      setCount(Math.floor(progress * target));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [started, target, duration]);
-
-  return { count, ref };
-}
-
-/* ─── Shared Buttons ─── */
-function PrimaryBtn({ to, children }: { to: string; children: React.ReactNode }) {
-  return (
-    <Link
-      to={to}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 8,
-        background: 'linear-gradient(135deg, var(--fm-gold-dk), var(--fm-gold), var(--fm-gold-lt))',
-        color: '#0d0d0d', padding: '14px 30px', borderRadius: 9999,
-        fontFamily: 'var(--ff-display)', fontWeight: 700, fontSize: '0.95rem',
-        textDecoration: 'none', boxShadow: '0 4px 24px rgba(201,168,76,0.3)',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease', whiteSpace: 'nowrap',
-      }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(201,168,76,0.45)'; }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(201,168,76,0.3)'; }}
-    >
-      {children} <ArrowRight size={16} strokeWidth={2.5} />
-    </Link>
-  );
-}
-function GhostBtn({ to, children }: { to: string; children: React.ReactNode }) {
-  return (
-    <Link
-      to={to}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 8,
-        background: 'rgba(255,255,255,0.04)', border: '1px solid var(--fm-border)',
-        color: 'var(--fm-text)', padding: '14px 28px', borderRadius: 9999,
-        fontFamily: 'var(--ff-display)', fontWeight: 600, fontSize: '0.95rem',
-        textDecoration: 'none', transition: 'background 0.2s ease, border-color 0.2s ease',
-        backdropFilter: 'blur(8px)', whiteSpace: 'nowrap',
-      }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.borderColor = 'var(--fm-border2)'; }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; (e.currentTarget as HTMLElement).style.borderColor = 'var(--fm-border)'; }}
-    >
-      {children}
-    </Link>
-  );
-}
-
-/* ─── Metrics Card ─── */
-const metrics = [
-  { label: 'ROI', pct: 88, value: '+320%' },
-  { label: 'Reach', pct: 74, value: '+180%' },
-  { label: 'Revenue', pct: 92, value: '+240%' },
-  { label: 'CTR', pct: 65, value: '+95%' },
-];
-function MetricsCard() {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 60 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 34 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.72, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const services = [
+  {
+    number: '01',
+    title: 'Videography',
+    text: 'Clear, polished videos for your brand, products, events, and social channels.',
+    to: '/services#videography',
+    icon: Video,
+    image: videographyImage,
+    tone: 'amber',
+  },
+  {
+    number: '02',
+    title: 'Ad Creation',
+    text: 'Focused creative and campaign support for the platforms your customers use.',
+    to: '/services#ads',
+    icon: Megaphone,
+    image: advertisingImage,
+    tone: 'coral',
+  },
+  {
+    number: '03',
+    title: 'Social Media',
+    text: 'Content planning, creation, posting, and community management made simple.',
+    to: '/services#social',
+    icon: Share2,
+    image: socialMediaImage,
+    tone: 'violet',
+  },
+  {
+    number: '04',
+    title: 'Web Development',
+    text: 'Responsive websites that are easy to use, quick to load, and built to grow.',
+    to: '/services#web',
+    icon: Globe,
+    image: webDevelopmentImage,
+    tone: 'cyan',
+  },
+  {
+    number: '05',
+    title: 'Logo Design',
+    text: 'Distinct, flexible identities with every file your business needs.',
+    to: '/services#logo',
+    icon: Sparkles,
+    image: logoDesignImage,
+    tone: 'emerald',
+  },
+];
+
+const process = [
+  {
+    number: '01',
+    label: 'Discovery',
+    title: 'Understand what matters',
+    text: 'We learn how your business works, who you need to reach, and what success should look like.',
+    image: processDiscoverImage,
+    tone: 'amber',
+  },
+  {
+    number: '02',
+    label: 'Direction',
+    title: 'Define the right path',
+    text: 'Together, we agree on the priorities, creative direction, deliverables, timeline, and next steps.',
+    image: processDirectImage,
+    tone: 'blue',
+  },
+  {
+    number: '03',
+    label: 'Delivery',
+    title: 'Create, refine, launch',
+    text: 'We build the work, share progress clearly, refine the details with you, and deliver it ready to use.',
+    image: processDeliverImage,
+    tone: 'green',
+  },
+];
+
+function ButtonLink({
+  to,
+  children,
+  secondary = false,
+}: {
+  to: string;
+  children: React.ReactNode;
+  secondary?: boolean;
+}) {
+  return (
+    <Link to={to} className={secondary ? 'ref-button ref-button--secondary' : 'ref-button'}>
+      {children}
+      <ArrowUpRight size={16} strokeWidth={1.8} />
+    </Link>
+  );
+}
+
+function HeroSection() {
+  const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Hero Copy: as you scroll down, zooms out and flies up FAST
+  const copyScale = useTransform(scrollYProgress, [0, 0.18], [1, 0.65]);
+  const copyY = useTransform(scrollYProgress, [0, 0.18], [0, -180]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.14], [1, 0]);
+
+  // Brand Showcase ("Built for ambitious brands"):
+  // Zooms full screen with scroll animation
+  const showcaseScale = useTransform(scrollYProgress, [0, 0.24, 0.6], [0.84, 1.0, 1.06]);
+  const showcaseY = useTransform(scrollYProgress, [0, 0.24], [100, -25]);
+  const showcaseOpacity = useTransform(scrollYProgress, [0, 0.12], [0.55, 1]);
+
+  return (
+    <section className="ref-hero" ref={heroRef}>
+      {!reduceMotion && (
+        <video
+          className="ref-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src={homeBackgroundVideo} type="video/mp4" />
+        </video>
+      )}
+      <div className="ref-hero-video-overlay" aria-hidden="true" />
+      <motion.div
+        className="ref-container ref-hero-copy"
+        style={{
+          scale: reduceMotion ? 1 : copyScale,
+          y: reduceMotion ? 0 : copyY,
+          opacity: reduceMotion ? 1 : copyOpacity,
+          transformOrigin: 'center top',
+          willChange: 'transform, opacity',
+        }}
+      >
+        <h1>Scale Your Brand<br />To The Maxx</h1>
+        <p>
+          One focused team for video, advertising, social media, websites, and identity.
+          Clear work, thoughtful strategy, and support that fits your next stage.
+        </p>
+        <ButtonLink to="/contact">Start a project</ButtonLink>
+        <HeroTechTicker />
+      </motion.div>
+
+      <motion.div
+        className="ref-showcase-shell"
+        style={{
+          scale: reduceMotion ? 1 : showcaseScale,
+          y: reduceMotion ? 0 : showcaseY,
+          opacity: reduceMotion ? 1 : showcaseOpacity,
+          transformOrigin: 'center top',
+          willChange: 'transform, opacity',
+        }}
+      >
+        <div className="ref-showcase">
+          <div className="ref-showcase-content">
+            <div className="ref-showcase-copy">
+              <span className="ref-eyebrow ref-eyebrow--green">Built for ambitious brands</span>
+              <h2>
+                Scale Your Brand
+                <br />
+                <span>To The Maxx</span>
+              </h2>
+              <p>
+                Creative work and practical marketing support, brought together by one focused team.
+              </p>
+              <div className="ref-showcase-actions">
+                <span>Explore services</span>
+                <span>Book a free call</span>
+              </div>
+              <div className="ref-showcase-stats">
+                <div><strong>12+</strong><span>clients served</span></div>
+                <div><strong>30+</strong><span>projects delivered</span></div>
+                <div><strong>5</strong><span>core services</span></div>
+              </div>
+            </div>
+
+            <div className="ref-performance-card">
+              <div className="ref-performance-top">
+                <div>
+                  <span>Campaign overview</span>
+                  <strong>Steady growth</strong>
+                </div>
+                <BarChart3 size={20} />
+              </div>
+              {[
+                ['Reach', '84%'],
+                ['Engagement', '72%'],
+                ['Conversion', '61%'],
+              ].map(([label, value], index) => (
+                <div className="ref-performance-row" key={label}>
+                  <div><span>{label}</span><strong>{value}</strong></div>
+                  <div className="ref-performance-track">
+                    <span style={{ width: `${[84, 72, 61][index]}%` }} />
+                  </div>
+                </div>
+              ))}
+              <div className="ref-performance-note">
+                <Check size={14} />
+                Clear reporting. No guesswork.
+              </div>
+            </div>
+          </div>
+          <img className="ref-showcase-waves" src={heroWaves} alt="" />
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function ProofCard() {
+  const reduceMotion = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // When scrolling in: expands to 1.0 (full size)
+  // When active in view (0.32 - 0.55): remains full size (1.0)
+  // When scrolling down past the box (0.55 - 1.0): zooms out smoothly down to 0.62 (compact card size)
+  // When scrolling up: zooms back in big to 1.0
+  const cardScale = useTransform(
+    scrollYProgress,
+    [0, 0.32, 0.55, 1],
+    [0.94, 1.0, 1.0, 0.62]
+  );
+
+  const cardOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.25, 0.85, 1],
+    [0.82, 1.0, 1.0, 0.68]
+  );
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className="ref-proof-card"
       style={{
-        background: 'var(--fm-card)', border: '1px solid var(--fm-border)', borderRadius: 24,
-        padding: '28px 28px 24px', width: 460,
-        boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 40px rgba(201,168,76,0.07)',
-        backdropFilter: 'blur(16px)',
+        scale: reduceMotion ? 1 : cardScale,
+        opacity: reduceMotion ? 1 : cardOpacity,
+        transformOrigin: 'center center',
+        willChange: 'transform',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 22 }}>
-        <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#4ade80' }} />
-        <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#facc15' }} />
-        <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#f87171' }} />
-        <span style={{ marginLeft: 8, fontFamily: 'var(--ff-display)', fontSize: '0.8rem', fontWeight: 600, color: 'var(--fm-muted)' }}>
-          Campaign Performance
-        </span>
+      <div className="ref-proof-copy">
+        <span className="ref-eyebrow ref-eyebrow--green">Less noise. More momentum.</span>
+        <h2 className="ref-section-title">Creative work that stays connected to the goal.</h2>
+        <p>
+          We keep communication direct, decisions clear, and every deliverable tied to what your business needs next.
+        </p>
+        <ButtonLink to="/portfolio" secondary>See our work</ButtonLink>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {metrics.map((m, i) => (
-          <div key={m.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontFamily: 'var(--ff-display)', fontSize: '0.78rem', fontWeight: 600, color: 'var(--fm-muted)', width: 52, flexShrink: 0 }}>{m.label}</span>
-            <div style={{ flex: 1, height: 6, background: 'rgba(255,255,255,0.05)', borderRadius: 9999, overflow: 'hidden' }}>
-              <div className="fm-bar" style={{ width: `${m.pct}%`, animationDelay: `${0.8 + i * 0.15}s` }} />
-            </div>
-            <span style={{ fontFamily: 'var(--ff-display)', fontSize: '0.8rem', fontWeight: 700, color: '#4ade80', width: 60, textAlign: 'right', flexShrink: 0 }}>{m.value}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ marginTop: 20, paddingTop: 18, borderTop: '1px solid var(--fm-border2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(74,222,128,0.06)', border: '1px solid rgba(74,222,128,0.15)', borderRadius: 9999, padding: '6px 12px' }}>
-          <span style={{ fontSize: '0.9rem' }}>📈</span>
-          <span style={{ fontSize: '0.8rem', color: 'var(--fm-muted)' }}>
-            Overall Growth <strong style={{ color: '#4ade80' }}>+240%</strong>
-          </span>
-        </div>
-        <span style={{ fontSize: '0.75rem', color: 'var(--fm-dim)' }}>Last 90 days</span>
+      <div className="ref-proof-metrics">
+        <div><strong>12+</strong><span>brands supported</span></div>
+        <div><strong>30+</strong><span>projects completed</span></div>
+        <div><strong>5</strong><span>services, one team</span></div>
+        <div><strong>1:1</strong><span>direct collaboration</span></div>
       </div>
     </motion.div>
   );
 }
 
-/* ─── Hero Section ─── */
-function HeroSection() {
-  const { isTablet } = useResponsive();
-  const { content } = useContent();
-  const h = content.hero;
-  const clients = useCountUp(h.clientsCount);
-  const projects = useCountUp(h.projectsCount);
+function FlyingChar({
+  char,
+  progress,
+  start,
+  end,
+}: {
+  char: string;
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+}) {
+  const y = useTransform(progress, [start, end], [55, 0]);
+  const opacity = useTransform(progress, [start, end], [0, 1]);
+  const scale = useTransform(progress, [start, end], [0.65, 1]);
+  const rotateX = useTransform(progress, [start, end], [40, 0]);
 
   return (
-    <section
+    <motion.span
       style={{
-        position: 'relative', minHeight: '100vh',
-        display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        padding: isTablet ? '120px 24px 80px' : '0 24px',
-        background: 'var(--fm-bg)',
-        overflow: 'hidden',
+        display: 'inline-block',
+        y,
+        opacity,
+        scale,
+        rotateX,
+        transformOrigin: '50% 100%',
+        willChange: 'transform, opacity',
       }}
     >
-      {/* BG Elements */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', top: '15%', right: '-5%', width: '55%', height: '70%', background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 65%)', borderRadius: '50%' }} />
-        <div style={{ position: 'absolute', bottom: '10%', left: '-10%', width: '40%', height: '50%', background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.03) 0%, transparent 70%)', borderRadius: '50%' }} />
-        {[...Array(4)].map((_, i) => (
-          <div key={i} style={{ position: 'absolute', top: `${15 + i * 22}%`, left: `${5 + i * 24}%`, width: 1, height: `${60 + i * 30}px`, background: 'linear-gradient(to bottom, transparent, rgba(201,168,76,0.12), transparent)', transform: 'rotate(-15deg)', opacity: 0.5 }} />
-        ))}
-      </div>
-
-      <div style={{ maxWidth: 1240, margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: isTablet ? 'center' : 'space-between', gap: isTablet ? 0 : 40, flexDirection: isTablet ? 'column' : 'row', position: 'relative', zIndex: 1 }}>
-        {/* LEFT: Content */}
-        <div style={{ flex: 1, maxWidth: isTablet ? '100%' : 620 }}>
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(201,168,76,0.07)', border: '1px solid var(--fm-border)', padding: '8px 16px', borderRadius: 9999, marginBottom: 28, backdropFilter: 'blur(8px)', marginTop: isTablet ? 0 : 50 }}
-          >
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 8px #4ade80', animation: 'pulseDot 2s ease-in-out infinite', flexShrink: 0 }} />
-            <span style={{ fontFamily: 'var(--ff-display)', fontSize: '0.8rem', fontWeight: 600, color: 'var(--fm-gold-lt)', letterSpacing: '0.5px' }}>
-              {h.badge}
-            </span>
-          </motion.div>
-
-          {/* Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h1 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(3rem, 6vw, 5.2rem)', fontWeight: 900, lineHeight: 1.04, letterSpacing: '-2px', marginBottom: 24 }}>
-              <span style={{ display: 'block', color: 'var(--fm-text)' }}>{h.heading1}</span>
-              <span className="fm-gold" style={{ display: 'block' }}>{h.heading2}</span>
-            </h1>
-          </motion.div>
-
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            style={{ fontSize: '1.1rem', color: 'var(--fm-muted)', lineHeight: 1.75, marginBottom: 40, maxWidth: 520 }}
-          >
-            {h.subtitle.split('let\'s scale together.').length > 1 ? (
-              <>{h.subtitle.split("let's scale together.")[0]}<strong style={{ color: 'var(--fm-gold-lt)', fontWeight: 600 }}>let's scale together.</strong></>
-            ) : h.subtitle}
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 52 }}
-          >
-            <PrimaryBtn to="/services">Explore Services</PrimaryBtn>
-            <GhostBtn to="/contact">Book a Free Call</GhostBtn>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="fm-hero-stats"
-            style={{ display: 'flex', alignItems: 'center', gap: 32 }}
-          >
-            {/* Clients */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
-                <span ref={clients.ref} style={statNumSt}>{clients.count}</span>
-                <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1.3rem', fontWeight: 800, color: 'var(--fm-gold)' }}>+</span>
-              </div>
-              <div style={statLabelSt}>Clients Served</div>
-            </div>
-            <div className="fm-stat-divider" style={{ width: 1, height: 44, background: 'linear-gradient(to bottom, transparent, var(--fm-border), transparent)', flexShrink: 0 }} />
-            {/* Projects */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
-                <span ref={projects.ref} style={statNumSt}>{projects.count}</span>
-                <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1.3rem', fontWeight: 800, color: 'var(--fm-gold)' }}>+</span>
-              </div>
-              <div style={statLabelSt}>Projects Done</div>
-            </div>
-            <div className="fm-stat-divider" style={{ width: 1, height: 44, background: 'linear-gradient(to bottom, transparent, var(--fm-border), transparent)', flexShrink: 0 }} />
-            {/* Free call */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 6px #4ade80', animation: 'pulseDot 2s ease-in-out infinite', flexShrink: 0 }} />
-                <span style={{ fontFamily: 'var(--ff-display)', fontSize: '1.15rem', fontWeight: 900, color: '#4ade80', lineHeight: 1 }}>Free</span>
-              </div>
-              <div style={statLabelSt}>Strategy Call</div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* RIGHT: Metrics Card */}
-        {!isTablet && (
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12 }}
-          >
-            <MetricsCard />
-            <div style={{ background: 'rgba(20,20,20,0.95)', backdropFilter: 'blur(16px)', border: '1px solid var(--fm-border)', borderRadius: 14, padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: '0 8px 32px rgba(0,0,0,0.4)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ fontSize: '1.1rem' }}>⚡</span>
-                <div>
-                  <div style={{ fontFamily: 'var(--ff-display)', fontSize: '0.82rem', fontWeight: 700, color: 'var(--fm-text)' }}>Conversions</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--fm-muted)' }}>Tracked in real-time</div>
-                </div>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(74,222,128,0.07)', border: '1px solid rgba(74,222,128,0.18)', borderRadius: 9999, padding: '4px 10px' }}>
-                <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4ade80', boxShadow: '0 0 6px #4ade80', animation: 'pulseDot 2s ease-in-out infinite', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.72rem', color: '#4ade80', fontWeight: 600 }}>Live</span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        style={{ position: 'absolute', bottom: 36, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}
-      >
-        <span style={{ fontSize: '0.65rem', color: 'var(--fm-dim)', letterSpacing: '2px', textTransform: 'uppercase' }}>Scroll</span>
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }} style={{ width: 1, height: 32, background: 'linear-gradient(to bottom, var(--fm-gold), transparent)' }} />
-      </motion.div>
-    </section>
+      {char}
+    </motion.span>
   );
 }
 
-const statNumSt: React.CSSProperties = {
-  fontFamily: 'var(--ff-display)', fontSize: '2.2rem', fontWeight: 900,
-  background: 'linear-gradient(135deg, var(--fm-gold), var(--fm-gold-lt))',
-  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
-};
-const statLabelSt: React.CSSProperties = {
-  fontSize: '0.72rem', fontWeight: 500, color: 'var(--fm-dim)',
-  letterSpacing: '0.5px', textTransform: 'uppercase', marginTop: 4,
-};
+function FlyingText({
+  text,
+  progress,
+  range,
+  className,
+  as: Component = 'span',
+}: {
+  text: string;
+  progress: MotionValue<number>;
+  range: [number, number];
+  className?: string;
+  as?: 'h2' | 'p' | 'span';
+}) {
+  const reduceMotion = useReducedMotion();
 
-/* ─── Ticker ─── */
-const tickerItems = ['Videography', 'Ad Creation', 'Social Media', 'Web Development', 'Logo Design', 'Brand Strategy', 'Content Creation', 'Paid Ads'];
-function Ticker() {
+  if (reduceMotion) {
+    return <Component className={className}>{text}</Component>;
+  }
+
+  const [rangeStart, rangeEnd] = range;
+  const totalLength = text.length;
+  // Overlap window so each character has smooth flight duration
+  const overlap = (rangeEnd - rangeStart) * 0.22;
+  const availableSpan = rangeEnd - rangeStart - overlap;
+
+  // Split into words to prevent breaking words across line wraps
+  const words = text.split(' ');
+  let charCounter = 0;
+
   return (
-    <div style={{ overflow: 'hidden', background: 'var(--fm-gold-dk)', padding: '14px 0', borderTop: '1px solid rgba(201,168,76,0.3)', borderBottom: '1px solid rgba(201,168,76,0.3)' }}>
-      <motion.div
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{ repeat: Infinity, duration: 20, ease: 'linear' }}
-        style={{ display: 'flex', gap: 0, whiteSpace: 'nowrap' }}
-      >
-        {[...tickerItems, ...tickerItems].map((item, i) => (
-          <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 20, padding: '0 28px', fontFamily: 'var(--ff-display)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'rgba(13,13,13,0.85)' }}>
-            {item} <span style={{ color: 'rgba(13,13,13,0.4)' }}>✦</span>
+    <Component className={className} style={{ perspective: 1000 }}>
+      {words.map((word, wordIdx) => {
+        const wordChars = word.split('');
+        const wordElement = (
+          <span
+            key={`word-${wordIdx}`}
+            style={{
+              display: 'inline-block',
+              whiteSpace: 'nowrap',
+              transformStyle: 'preserve-3d',
+            }}
+          >
+            {wordChars.map((char, cIdx) => {
+              const charIndex = charCounter++;
+              const start = rangeStart + (charIndex / totalLength) * availableSpan;
+              const end = start + overlap;
+              return (
+                <FlyingChar
+                  key={`c-${wordIdx}-${cIdx}`}
+                  char={char}
+                  progress={progress}
+                  start={start}
+                  end={end}
+                />
+              );
+            })}
           </span>
-        ))}
-      </motion.div>
+        );
+
+        if (wordIdx < words.length - 1) {
+          charCounter++;
+        }
+
+        return (
+          <span key={`w-wrap-${wordIdx}`}>
+            {wordElement}
+            {wordIdx < words.length - 1 && (
+              <span style={{ display: 'inline-block' }}>{'\u00A0'}</span>
+            )}
+          </span>
+        );
+      })}
+    </Component>
+  );
+}
+
+function ProcessSectionHead() {
+  const reduceMotion = useReducedMotion();
+  const headRef = useRef<HTMLDivElement>(null);
+
+  const fullHeading = 'A clear process from first conversation to launch.';
+  const fullCopy =
+    'Three focused stages keep the work moving, the decisions clear, and you involved at every important moment.';
+
+  const { scrollYProgress } = useScroll({
+    target: headRef,
+    offset: ['start 0.95', 'center 0.25'],
+  });
+
+  // Smooth damped spring for unhurried, steady, and gradual character flying animation
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 32,
+    stiffness: 75,
+    mass: 0.5,
+    restDelta: 0.0005,
+  });
+
+  const y = useTransform(smoothProgress, [0, 0.35], [40, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.12], [0, 1]);
+
+  return (
+    <motion.div
+      ref={headRef}
+      className="ref-section-head ref-process-head-animated"
+      style={{
+        y: reduceMotion ? 0 : y,
+        opacity: reduceMotion ? 1 : opacity,
+        willChange: 'transform, opacity',
+      }}
+    >
+      <div>
+        <span className="ref-eyebrow">How we work</span>
+        <FlyingText
+          as="h2"
+          className="ref-section-title"
+          text={fullHeading}
+          progress={smoothProgress}
+          range={[0.04, 0.55]}
+        />
+      </div>
+      <FlyingText
+        as="p"
+        className="ref-section-copy"
+        text={fullCopy}
+        progress={smoothProgress}
+        range={[0.42, 0.95]}
+      />
+    </motion.div>
+  );
+}
+
+function ProcessCards() {
+  const [activeIndex, setActiveIndex] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 900);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Left card: in place, then slides out to the left and fades as you scroll past (0.48 -> 0.88)
+  const leftX = useTransform(scrollYProgress, [0, 0.48, 0.88], ['0%', '0%', '-160%']);
+  const leftRotate = useTransform(scrollYProgress, [0, 0.48, 0.88], [-4.5, -4.5, -18]);
+  const leftOpacity = useTransform(scrollYProgress, [0, 0.48, 0.78, 0.88], [1, 1, 0.5, 0]);
+
+  // Right card: in place, then slides out to the right and fades as you scroll past (0.48 -> 0.88)
+  const rightX = useTransform(scrollYProgress, [0, 0.48, 0.88], ['0%', '0%', '160%']);
+  const rightRotate = useTransform(scrollYProgress, [0, 0.48, 0.88], [4.5, 4.5, 18]);
+  const rightOpacity = useTransform(scrollYProgress, [0, 0.48, 0.78, 0.88], [1, 1, 0.5, 0]);
+
+  // Middle card: in place (a bit up), then zooms out small as you scroll past (0.48 -> 0.88)
+  const middleScale = useTransform(scrollYProgress, [0, 0.48, 0.88], [1.02, 1.02, 0.56]);
+  const middleY = useTransform(scrollYProgress, [0, 0.48, 0.88], [-24, -24, 8]);
+  const middleOpacity = useTransform(scrollYProgress, [0, 0.48, 0.82, 0.92], [1, 1, 0.85, 0.65]);
+
+  return (
+    <div className="ref-process-interactive" ref={containerRef}>
+      <div className="ref-process-stage ref-process-stage--trio">
+        {process.map((step, index) => {
+          const isActive = activeIndex === index;
+          const positionClass = index === 0 ? 'card-left' : index === 1 ? 'card-middle' : 'card-right';
+
+          const cardStyle = (() => {
+            if (reduceMotion || isMobile) {
+              return {
+                scale: isActive ? 1.02 : 1,
+                zIndex: isActive ? 3 : 1,
+              };
+            }
+            if (index === 0) {
+              return {
+                x: leftX,
+                rotate: leftRotate,
+                opacity: leftOpacity,
+                y: 14,
+                zIndex: isActive ? 3 : 1,
+                transformOrigin: 'center bottom',
+                willChange: 'transform',
+              };
+            }
+            if (index === 1) {
+              return {
+                scale: middleScale,
+                y: middleY,
+                opacity: middleOpacity,
+                rotate: 0,
+                zIndex: 4,
+                transformOrigin: 'center center',
+                willChange: 'transform',
+              };
+            }
+            return {
+              x: rightX,
+              rotate: rightRotate,
+              opacity: rightOpacity,
+              y: 14,
+              zIndex: isActive ? 3 : 1,
+              transformOrigin: 'center bottom',
+              willChange: 'transform',
+            };
+          })();
+
+          return (
+            <motion.article
+              key={step.title}
+              className={`ref-process-card ref-process-card--${step.tone} ref-process-card--${positionClass}${isActive ? ' is-active' : ''}`}
+              onClick={() => setActiveIndex(index)}
+              style={cardStyle}
+              tabIndex={0}
+              role="button"
+              aria-label={`Select: ${step.title}`}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  setActiveIndex(index);
+                }
+              }}
+            >
+              {/* Running circle animated border for each card */}
+              {!reduceMotion && (
+                <div className="ref-process-card-border-circle" aria-hidden="true" />
+              )}
+              <div className="ref-process-card-inner">
+                <div className="ref-process-media">
+                  <img src={step.image} alt={step.title} loading="lazy" />
+                </div>
+                <div className="ref-process-body">
+                  <div className="ref-process-body-top">
+                    <span className="ref-process-label">{step.label}</span>
+                    {isActive && (
+                      <span className="ref-process-active-tag">Active Stage</span>
+                    )}
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+
+                {isActive && (
+                  <div className="ref-process-card-glow" aria-hidden="true" />
+                )}
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
-/* ─── Services Section ─── */
-const homeServices = [
-  { icon: Video, label: 'Videography', desc: 'Cinematic content that stops the scroll and converts viewers into clients.', to: '/services#videography' },
-  { icon: Megaphone, label: 'Ad Creation', desc: 'Data-driven paid campaigns across Meta, Google, YouTube, and more.', to: '/services#ads' },
-  { icon: Share2, label: 'Social Media', desc: 'Full management — strategy, content, posting, and community growth.', to: '/services#social' },
-  { icon: Globe, label: 'Web Development', desc: 'Fast, stunning websites built to impress and convert.', to: '/services#web' },
-  { icon: Sparkles, label: 'Logo Design', desc: 'Iconic brand marks that define your identity and command respect.', to: '/services#logo' },
-];
-function ServicesSection() {
-  return (
-    <section style={{ padding: '100px 0', background: 'var(--fm-bg)' }}>
-      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }} style={{ textAlign: 'center', marginBottom: 64 }}>
-          <span className="fm-tag">What We Do</span>
-          <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.15, color: 'var(--fm-text)', marginBottom: 16 }}>
-            Five Services. <span className="fm-gold">One Agency.</span>
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'var(--fm-muted)', maxWidth: 520, margin: '0 auto' }}>
-            Everything your brand needs to grow, convert, and dominate — all under one roof.
-          </p>
-        </motion.div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20 }}>
-          {homeServices.map((svc, i) => {
-            const Icon = svc.icon;
-            return (
-              <motion.div key={svc.label} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.6, delay: i * 0.08 }}>
-                <Link to={svc.to} className="fm-service-card" style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                  <div style={{ width: 48, height: 48, borderRadius: 14, background: 'rgba(201,168,76,0.08)', border: '1px solid var(--fm-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18 }}>
-                    <Icon size={22} color="var(--fm-gold)" strokeWidth={1.5} />
-                  </div>
-                  <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1rem', fontWeight: 700, color: 'var(--fm-text)', marginBottom: 10 }}>{svc.label}</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--fm-muted)', lineHeight: 1.65, marginBottom: 18 }}>{svc.desc}</p>
-                  <span style={{ fontSize: '0.82rem', color: 'var(--fm-gold)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>Learn more <ArrowRight size={13} /></span>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── Value Banner ─── */
-const values = [
-  { icon: Diamond, title: 'Premium Quality', desc: 'Agency-grade output on every single deliverable.' },
-  { icon: CircleDollarSign, title: 'Transparent Pricing', desc: 'No hidden fees. No surprise invoices. Ever.' },
-  { icon: BarChart3, title: 'Measurable Results', desc: 'Every campaign is tracked, reported, and optimized.' },
-  { icon: Handshake, title: 'Long-Term Partnership', desc: 'We grow with you — your wins are our wins.' },
-];
-function ValueBanner() {
-  return (
-    <section style={{ padding: '80px 0', background: 'linear-gradient(135deg, #0d0b00, #0f0e01, #0a0a00)', borderTop: '1px solid rgba(201,168,76,0.1)', borderBottom: '1px solid rgba(201,168,76,0.1)', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
-      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32 }}>
-          {values.map((v, i) => {
-            const Icon = v.icon;
-            return (
-              <motion.div key={v.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, delay: i * 0.1 }} style={{ display: 'flex', gap: 16 }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(201,168,76,0.08)', border: '1px solid var(--fm-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon size={20} color="var(--fm-gold)" strokeWidth={1.5} />
-                </div>
-                <div>
-                  <div style={{ fontFamily: 'var(--ff-display)', fontWeight: 700, fontSize: '0.95rem', color: 'var(--fm-text)', marginBottom: 6 }}>{v.title}</div>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--fm-muted)', lineHeight: 1.65, margin: 0 }}>{v.desc}</p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── FAQ ─── */
-function FAQSection() {
-  const [open, setOpen] = useState<number | null>(null);
+function FAQ() {
   const { content } = useContent();
-  const faqs = content.faq;
-
-  useEffect(() => {
-    const id = 'fm-faq-jsonld';
-    if (!document.getElementById(id)) {
-      const script = document.createElement('script');
-      script.id = id;
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      });
-      document.head.appendChild(script);
-    }
-    return () => { document.getElementById(id)?.remove(); };
-  }, [faqs]);
+  const [open, setOpen] = useState<number | null>(content.faq[0]?.id ?? null);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section id="faq" style={{ padding: '100px 0', background: 'var(--fm-bg-2)' }}>
-      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.7 }} style={{ textAlign: 'center', marginBottom: 64 }}>
-          <span className="fm-tag">Got Questions?</span>
-          <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.15, color: 'var(--fm-text)', marginBottom: 16 }}>
-            Frequently Asked <span className="fm-gold">Questions</span>
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'var(--fm-muted)', maxWidth: 520, margin: '0 auto' }}>
-            Everything you need to know before we start building your brand together.
-          </p>
-        </motion.div>
+    <section id="faq" className="ref-section ref-faq">
+      <div className="ref-container">
+        <Reveal className="ref-section-head ref-faq-head">
+          <div>
+            <span className="ref-eyebrow">Questions, answered</span>
+            <h2 className="ref-section-title">A clear start makes better work.</h2>
+          </div>
+          <div>
+            <p className="ref-section-copy">
+              A few quick answers about working with FrameMaxx. If your question is not here, send us a message.
+            </p>
+            <ButtonLink to="/contact" secondary>Ask a question</ButtonLink>
+          </div>
+        </Reveal>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 48, alignItems: 'start' }}>
-          {/* Accordion */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {faqs.map((faq, i) => {
-              const isOpen = open === faq.id;
+        <div className="ref-faq-content">
+          <div className="ref-faq-list">
+            {content.faq.slice(0, 5).map((item, index) => {
+              const isOpen = open === item.id;
               return (
-                <motion.div key={faq.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: i * 0.07 }}>
-                  <button
-                    onClick={() => setOpen(isOpen ? null : faq.id)}
-                    aria-expanded={isOpen}
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '20px 22px', background: isOpen ? 'linear-gradient(145deg, #1c1600, #1a1400)' : 'var(--fm-card)', border: `1px solid ${isOpen ? 'rgba(201,168,76,0.28)' : 'var(--fm-border2)'}`, borderRadius: isOpen ? '16px 16px 0 0' : 16, cursor: 'pointer', textAlign: 'left', transition: 'background 0.25s ease, border-color 0.25s ease' }}
-                  >
-                    <span style={{ fontFamily: 'var(--ff-display)', fontSize: '0.97rem', fontWeight: 700, color: isOpen ? 'var(--fm-gold-lt)' : 'var(--fm-text)', lineHeight: 1.4, transition: 'color 0.25s ease' }}>{faq.q}</span>
-                    <span style={{ flexShrink: 0, width: 28, height: 28, borderRadius: '50%', background: isOpen ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.04)', border: `1px solid ${isOpen ? 'var(--fm-border)' : 'var(--fm-border2)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: isOpen ? 'var(--fm-gold)' : 'var(--fm-dim)', transition: 'all 0.25s ease' }}>
-                      {isOpen ? <Minus size={13} strokeWidth={2.5} /> : <Plus size={13} strokeWidth={2.5} />}
-                    </span>
+                <motion.div
+                  className="ref-faq-item"
+                  key={item.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.16 }}
+                  transition={{ duration: 0.55, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <button onClick={() => setOpen(isOpen ? null : item.id)} aria-expanded={isOpen}>
+                    <span>{item.q}</span>
+                    {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div key="answer" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} style={{ overflow: 'hidden' }}>
-                        <div style={{ padding: '18px 22px 22px', background: 'linear-gradient(145deg, #181200, #161000)', border: '1px solid rgba(201,168,76,0.2)', borderTop: 'none', borderRadius: '0 0 16px 16px' }}>
-                          <p style={{ fontSize: '0.92rem', color: 'var(--fm-muted)', lineHeight: 1.75, margin: 0 }}>{faq.a}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && <p>{item.a}</p>}
                 </motion.div>
               );
             })}
           </div>
 
-          {/* Sticky CTA Card */}
-          <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} style={{ position: 'sticky', top: 110 }}>
-            <div style={{ background: 'linear-gradient(145deg, #161600, #111000, #0e0d00)', border: '1px solid rgba(201,168,76,0.22)', borderRadius: 24, padding: '40px 32px', boxShadow: '0 0 60px rgba(201,168,76,0.07), 0 20px 60px rgba(0,0,0,0.4)', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: -60, right: -60, width: 200, height: 200, background: 'radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
-              <div style={{ width: 52, height: 52, borderRadius: 15, background: 'rgba(201,168,76,0.1)', border: '1px solid var(--fm-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
-                <Rocket size={24} color="var(--fm-gold)" strokeWidth={1.5} />
-              </div>
-              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '1.4rem', fontWeight: 800, color: 'var(--fm-text)', marginBottom: 12, lineHeight: 1.2 }}>Still have questions?</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--fm-muted)', lineHeight: 1.7, marginBottom: 28 }}>
-                Book a free 30-minute call and we'll walk you through exactly how FrameMaxx can help grow your brand — no pressure, no commitment.
-              </p>
-              <Link to="/contact" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'linear-gradient(135deg, var(--fm-gold-dk), var(--fm-gold), var(--fm-gold-lt))', color: '#0d0d0d', padding: '14px 24px', borderRadius: 12, fontFamily: 'var(--ff-display)', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none', boxShadow: '0 4px 24px rgba(201,168,76,0.3)', transition: 'transform 0.2s ease, box-shadow 0.2s ease', marginBottom: 12 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(201,168,76,0.45)'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(201,168,76,0.3)'; }}
+          {!reduceMotion && (
+            <div className="ref-faq-media">
+              <video
+                className="ref-faq-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                tabIndex={-1}
               >
-                Book a Free Call <ArrowRight size={15} strokeWidth={2.5} />
-              </Link>
-              <a href="https://wa.me/8801816730348" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 24px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.08)', background: 'transparent', color: 'var(--fm-muted)', fontFamily: 'var(--ff-display)', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'none', transition: 'border-color 0.2s ease, color 0.2s ease' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(37,162,68,0.4)'; (e.currentTarget as HTMLElement).style.color = '#4ade80'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = 'var(--fm-muted)'; }}
-              >
-                💬 Message us on WhatsApp
-              </a>
+                <source src={faqVideo} type="video/mp4" />
+              </video>
             </div>
-          </motion.div>
+          )}
         </div>
       </div>
     </section>
   );
 }
 
-/* ─── CTA Banner ─── */
-function CTABanner() {
+function ShowcaseVideo() {
+  const reduceMotion = useReducedMotion();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ['start end', 'end start'],
+  });
+
+  // Start small (0.76) and smoothly zoom big (1.06) as you scroll down
+  const frameScale = useTransform(scrollYProgress, [0, 0.55, 1], [0.76, 1.06, 1.06]);
+  const innerVideoScale = useTransform(scrollYProgress, [0, 0.55, 1], [1.0, 1.06, 1.06]);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
   return (
-    <section style={{ padding: '100px 0', background: 'var(--fm-bg)', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 65%)', pointerEvents: 'none' }} />
-      <div style={{ maxWidth: 740, margin: '0 auto', padding: '0 24px', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-          <span className="fm-tag">Ready to Grow?</span>
-          <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', fontWeight: 900, lineHeight: 1.08, letterSpacing: '-1.5px', color: 'var(--fm-text)', marginBottom: 20 }}>
-            Let's Build Something <span className="fm-gold">Extraordinary</span>
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'var(--fm-muted)', lineHeight: 1.75, marginBottom: 40, maxWidth: 560, margin: '0 auto 40px' }}>
-            Stop leaving growth on the table. Book your free strategy call today and let's map out exactly how FrameMaxx will take your brand to the next level.
-          </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <PrimaryBtn to="/contact">Start Today — It's Free</PrimaryBtn>
-            <GhostBtn to="/services">View All Services</GhostBtn>
-          </div>
-        </motion.div>
+    <motion.div
+      className="ref-services-showcase-frame"
+      ref={frameRef}
+      style={{
+        scale: reduceMotion ? 1 : frameScale,
+        transformOrigin: 'center center',
+        willChange: 'transform',
+      }}
+    >
+      <div
+        className="ref-services-showcase-media"
+        onClick={togglePlay}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            togglePlay();
+          }
+        }}
+        style={{ cursor: 'pointer' }}
+        aria-label={isPlaying ? 'Pause showcase video' : 'Play showcase video'}
+      >
+        {reduceMotion ? (
+          <img src={servicesShowcasePoster} alt="FrameMaxx creative production showcase" />
+        ) : (
+          <>
+            <motion.video
+              ref={videoRef}
+              style={{ scale: innerVideoScale, willChange: 'transform' }}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={servicesShowcasePoster}
+              aria-label="FrameMaxx creative production showcase"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+            >
+              <source src={servicesShowcaseVideo} type="video/mp4" />
+            </motion.video>
+            <div className={`ref-showcase-play-overlay${isPlaying ? ' is-playing' : ''}`}>
+              <div className="ref-showcase-play-button">
+                {isPlaying ? (
+                  <Pause size={26} fill="currentColor" />
+                ) : (
+                  <Play size={26} fill="currentColor" style={{ marginLeft: 3 }} />
+                )}
+              </div>
+            </div>
+          </>
+        )}
       </div>
+    </motion.div>
+  );
+}
+
+function ServicesSectionHead() {
+  const reduceMotion = useReducedMotion();
+  const headRef = useRef<HTMLDivElement>(null);
+
+  const fullHeading = 'Specialist services. One connected team.';
+  const fullCopy =
+    'Engage us for a focused project or build a complete creative partnership. Every scope is shaped around your goals, priorities, and stage of growth.';
+
+  const [headingText, setHeadingText] = useState(reduceMotion ? fullHeading : '');
+  const [copyText, setCopyText] = useState(reduceMotion ? fullCopy : '');
+  const [cursorTarget, setCursorTarget] = useState<'heading' | 'copy' | 'none'>(
+    reduceMotion ? 'none' : 'heading'
+  );
+
+  const { scrollYProgress } = useScroll({
+    target: headRef,
+    offset: ['start 0.95', 'center -0.05'],
+  });
+
+  // Smooth damped spring for unhurried, slow, and gradual character typing
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 42,
+    stiffness: 48,
+    mass: 0.8,
+    restDelta: 0.0005,
+  });
+
+  const y = useTransform(smoothProgress, [0, 0.3], [50, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.12], [0, 1]);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setHeadingText(fullHeading);
+      setCopyText(fullCopy);
+      setCursorTarget('none');
+      return;
+    }
+
+    const updateTyping = (latest: number) => {
+      // Heading types slowly and smoothly across expanded scroll distance
+      const hProgress = Math.min(Math.max((latest - 0.02) / (0.42 - 0.02), 0), 1);
+      const hCount = Math.floor(hProgress * fullHeading.length);
+      setHeadingText(fullHeading.slice(0, hCount));
+
+      // Paragraph copy follows at an unhurried, slow and graceful pace
+      const cProgress = Math.min(Math.max((latest - 0.38) / (0.95 - 0.38), 0), 1);
+      const cCount = Math.floor(cProgress * fullCopy.length);
+      setCopyText(fullCopy.slice(0, cCount));
+
+      if (hProgress < 1) {
+        setCursorTarget('heading');
+      } else if (cProgress < 1) {
+        setCursorTarget('copy');
+      } else {
+        setCursorTarget('none');
+      }
+    };
+
+    updateTyping(smoothProgress.get());
+    const unsubscribe = smoothProgress.on('change', updateTyping);
+    return () => unsubscribe();
+  }, [smoothProgress, reduceMotion]);
+
+  return (
+    <motion.div
+      ref={headRef}
+      className="ref-section-head ref-services-head-animated"
+      style={{
+        y: reduceMotion ? 0 : y,
+        opacity: reduceMotion ? 1 : opacity,
+        willChange: 'transform, opacity',
+      }}
+    >
+      <div>
+        <span className="ref-eyebrow">Integrated creative services</span>
+        <h2 className="ref-section-title">
+          {headingText || (reduceMotion ? fullHeading : '\u00A0')}
+          {cursorTarget === 'heading' && !reduceMotion && (
+            <span className="ref-closing-cursor" aria-hidden="true">|</span>
+          )}
+        </h2>
+      </div>
+      <p className="ref-section-copy">
+        {copyText || (reduceMotion ? fullCopy : '\u00A0')}
+        {cursorTarget === 'copy' && !reduceMotion && (
+          <span className="ref-closing-cursor" aria-hidden="true">|</span>
+        )}
+      </p>
+    </motion.div>
+  );
+}
+
+function ClosingSection() {
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const fullHeading = 'Ready when you are.';
+  const fullParagraph = 'Tell us what you are building, where you are stuck, or what you want to improve.';
+
+  const [headingText, setHeadingText] = useState(reduceMotion ? fullHeading : '');
+  const [paragraphText, setParagraphText] = useState(reduceMotion ? fullParagraph : '');
+  const [cursorTarget, setCursorTarget] = useState<'heading' | 'paragraph' | 'none'>(reduceMotion ? 'none' : 'heading');
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  });
+
+  // Down to up translation and opacity in direct lockstep with scroll
+  const contentY = useTransform(scrollYProgress, [0, 0.55], [80, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 1]);
+
+  const buttonY = useTransform(scrollYProgress, [0.55, 0.85], [30, 0]);
+  const buttonOpacity = useTransform(scrollYProgress, [0.55, 0.78], [0, 1]);
+  const buttonScale = useTransform(scrollYProgress, [0.55, 0.85], [0.92, 1]);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setHeadingText(fullHeading);
+      setParagraphText(fullParagraph);
+      setCursorTarget('none');
+      return;
+    }
+
+    const updateTyping = (latest: number) => {
+      // In direct lockstep with scroll:
+      // Heading types from 0.05 to 0.40
+      const hProgress = Math.min(Math.max((latest - 0.05) / (0.40 - 0.05), 0), 1);
+      const hCount = Math.floor(hProgress * fullHeading.length);
+      setHeadingText(fullHeading.slice(0, hCount));
+
+      // Paragraph types from 0.35 to 0.75
+      const pProgress = Math.min(Math.max((latest - 0.35) / (0.75 - 0.35), 0), 1);
+      const pCount = Math.floor(pProgress * fullParagraph.length);
+      setParagraphText(fullParagraph.slice(0, pCount));
+
+      if (hProgress < 1) {
+        setCursorTarget('heading');
+      } else if (pProgress < 1) {
+        setCursorTarget('paragraph');
+      } else {
+        setCursorTarget('none');
+      }
+    };
+
+    updateTyping(scrollYProgress.get());
+    const unsubscribe = scrollYProgress.on('change', updateTyping);
+    return () => unsubscribe();
+  }, [scrollYProgress, reduceMotion]);
+
+  return (
+    <section className="ref-closing" ref={sectionRef}>
+      {!reduceMotion && (
+        <video
+          className="ref-closing-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src={closingBackgroundVideo} type="video/mp4" />
+        </video>
+      )}
+      <div className="ref-closing-video-overlay" aria-hidden="true" />
+      <motion.div
+        className="ref-container ref-closing-content"
+        style={{
+          y: reduceMotion ? 0 : contentY,
+          opacity: reduceMotion ? 1 : contentOpacity,
+          willChange: 'transform, opacity',
+        }}
+      >
+        <span className="ref-eyebrow">Your next chapter</span>
+        <h2>
+          {headingText || (reduceMotion ? fullHeading : '\u00A0')}
+          {cursorTarget === 'heading' && !reduceMotion && (
+            <span className="ref-closing-cursor" aria-hidden="true">|</span>
+          )}
+        </h2>
+        <p>
+          {paragraphText || (reduceMotion ? fullParagraph : '\u00A0')}
+          {cursorTarget === 'paragraph' && !reduceMotion && (
+            <span className="ref-closing-cursor" aria-hidden="true">|</span>
+          )}
+        </p>
+        <motion.div
+          style={{
+            y: reduceMotion ? 0 : buttonY,
+            opacity: reduceMotion ? 1 : buttonOpacity,
+            scale: reduceMotion ? 1 : buttonScale,
+            display: 'inline-block',
+            willChange: 'transform, opacity',
+          }}
+        >
+          <ButtonLink to="/contact">Let&apos;s talk</ButtonLink>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
 
-/* ─── Page ─── */
 export function Home() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <>
       <SEO
         title="FrameMaxx | Scale Your Brand To The Maxx"
-        description="FrameMaxx is a full-service marketing agency offering videography, ad creation, social media management, web development, and logo design. Scale your brand with us."
-        keywords="marketing agency, videography, ad creation, social media management, web development, logo design, brand growth"
+        description="FrameMaxx brings videography, advertising, social media, web development, and logo design together for growing brands."
+        keywords="marketing agency, videography, ad creation, social media management, web development, logo design"
       />
+
       <HeroSection />
-      <Ticker />
-      <ServicesSection />
-      <ValueBanner />
-      <FAQSection />
-      <CTABanner />
+
+      <section className="ref-section ref-services">
+        {!reduceMotion && (
+          <video
+            className="ref-services-showcase-background"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            tabIndex={-1}
+            onLoadedMetadata={(event) => {
+              event.currentTarget.defaultPlaybackRate = 0.3;
+              event.currentTarget.playbackRate = 0.3;
+            }}
+            onPlay={(event) => {
+              event.currentTarget.playbackRate = 0.3;
+            }}
+          >
+            <source src={servicesShowcaseBackgroundVideo} type="video/mp4" />
+          </video>
+        )}
+        <div className="ref-services-showcase-background-overlay" aria-hidden="true" />
+        <div className="ref-container">
+          <Reveal className="ref-services-showcase">
+            <ShowcaseVideo />
+          </Reveal>
+
+          <ServicesSectionHead />
+
+          <Reveal className="ref-service-list">
+            <div className="ref-service-track">
+              {[false, true].map((duplicate) => (
+                <div
+                  className="ref-service-group"
+                  key={duplicate ? 'duplicate' : 'primary'}
+                  aria-hidden={duplicate || undefined}
+                >
+                  {services.map((service) => {
+                    const Icon = service.icon;
+                    return (
+                      <div className="ref-service-item" key={`${duplicate ? 'copy-' : ''}${service.number}`}>
+                        <Link
+                          to={service.to}
+                          className={`ref-service-row ref-service-row--${service.tone}`}
+                          tabIndex={duplicate ? -1 : undefined}
+                        >
+                          <div className="ref-service-media">
+                            <img src={service.image} alt="" loading="lazy" />
+                            <div className="ref-service-card-top">
+                              <span className="ref-service-number">{service.number}</span>
+                              <span className="ref-service-icon"><Icon size={21} strokeWidth={1.5} /></span>
+                            </div>
+                          </div>
+                          <div className="ref-service-card-body">
+                            <h3>{service.title}</h3>
+                            <p>{service.text}</p>
+                            <span className="ref-service-action">
+                              Explore service
+                              <ArrowRight size={16} strokeWidth={1.5} />
+                            </span>
+                          </div>
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="ref-section ref-proof">
+        {!reduceMotion && (
+          <video
+            className="ref-proof-section-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            tabIndex={-1}
+            onLoadedMetadata={(event) => {
+              event.currentTarget.defaultPlaybackRate = 0.55;
+              event.currentTarget.playbackRate = 0.55;
+            }}
+          >
+            <source src={proofSectionBackgroundVideo} type="video/mp4" />
+          </video>
+        )}
+        <div className="ref-proof-section-overlay" aria-hidden="true" />
+        <div className="ref-container">
+          <ProofCard />
+        </div>
+      </section>
+
+      <section className="ref-section ref-process">
+        <div className="ref-container">
+          <ProcessSectionHead />
+          <ProcessCards />
+        </div>
+      </section>
+
+      <FAQ />
+
+      <ClosingSection />
     </>
   );
 }

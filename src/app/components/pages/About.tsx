@@ -1,10 +1,13 @@
-import { motion } from 'motion/react';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
-import { Target, Clapperboard, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Target, Clapperboard, ShieldCheck, ArrowRight, Compass, Rocket, TrendingUp } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useResponsive } from '../useResponsive';
 import { SEO } from '../SEO';
 import { useContent } from '../context/ContentContext';
+import aboutStoryBackground from '../../../assets/about-story-background.jpg';
+import aboutProcessBackground from '../../../assets/about-process-background.jpg';
 
 
 const pillars = [
@@ -48,6 +51,74 @@ const steps = [
   },
 ];
 
+function AboutProcessCards() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <div className="ref-about-process-stage">
+      {steps.map((step, index) => {
+        const isActive = activeIndex === index;
+        return (
+          <motion.article
+            key={step.num}
+            className={`ref-process-card ref-about-process-card${isActive ? ' is-active' : ''}`}
+            onClick={() => setActiveIndex(index)}
+            layout={!reduceMotion}
+            initial={false}
+            animate={
+              reduceMotion
+                ? {}
+                : {
+                    scale: isActive ? 1.03 : 0.97,
+                    opacity: isActive ? 1 : 0.78,
+                    y: isActive ? 0 : 6,
+                  }
+            }
+            transition={{
+              type: 'spring',
+              stiffness: 280,
+              damping: 26,
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label={`Select step ${step.num}: ${step.title}`}
+            onKeyDown={(e) => {
+              if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                setActiveIndex(index);
+              }
+            }}
+          >
+            {!reduceMotion && (
+              <div className="ref-process-card-border-circle" aria-hidden="true" />
+            )}
+            <div className="ref-process-card-inner ref-about-card-inner">
+              <div className="ref-about-card-header">
+                <div className="ref-process-number-wrap">
+                  <span className="ref-process-number">{step.num}</span>
+                  {!reduceMotion && (
+                    <span className="ref-process-circle-running" aria-hidden="true" />
+                  )}
+                </div>
+              </div>
+
+              <div className="ref-about-card-body">
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+
+              {isActive && (
+                <div className="ref-process-card-glow" aria-hidden="true" />
+              )}
+            </div>
+          </motion.article>
+        );
+      })}
+    </div>
+  );
+}
+
 export function About() {
   const { isTablet, isMobile } = useResponsive();
   const { content } = useContent();
@@ -59,57 +130,48 @@ export function About() {
         description="Learn about FrameMaxx — a results-driven marketing agency combining creative storytelling with data-backed strategy to scale your brand to the maximum."
         keywords="about FrameMaxx, marketing agency, brand growth, creative agency, digital marketing team"
       />
-      {/* Page Hero */}
-      <section className="fm-page-hero">
-        <div
-          style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto' }}
-          >
-            <span className="fm-tag">Who We Are</span>
-            <h1
-              style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: '-1.5px',
-                color: 'var(--fm-text)',
-                marginBottom: 20,
-              }}
-            >
-              Welcome to <span className="fm-gold">FrameMaxx</span>
-            </h1>
-            <p
-              style={{
-                fontSize: '1.1rem',
-                color: 'var(--fm-muted)',
-                lineHeight: 1.7,
-                maxWidth: 560,
-                margin: '0 auto',
-              }}
-            >
-              We are a team of creative thinkers, strategists, and problem solvers dedicated to
-              scaling your brand to the maximum.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
       {/* About Story */}
       <section
         id="about"
         style={{
-          padding: '100px 0',
+          padding: 'clamp(140px, 16vw, 170px) 0 100px',
           background: 'var(--fm-bg-2)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
+        {/* Story Background Image Texture */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src={aboutStoryBackground}
+            alt=""
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              opacity: 0.38,
+              filter: 'brightness(0.7) contrast(1.15) saturate(0.9)',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(to bottom, var(--fm-bg-2) 0%, rgba(9, 9, 9, 0.6) 25%, rgba(9, 9, 9, 0.72) 75%, var(--fm-bg-2) 100%), radial-gradient(ellipse at 50% 50%, rgba(5, 5, 5, 0.35) 0%, rgba(5, 5, 5, 0.82) 85%)',
+            }}
+          />
+        </div>
+
         {/* BG Glow */}
         <div
           style={{
@@ -118,12 +180,13 @@ export function About() {
             right: -200,
             width: 700,
             height: 700,
-            background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse at center, rgba(55, 198, 139, 0.08) 0%, transparent 70%)',
             pointerEvents: 'none',
+            zIndex: 0,
           }}
         />
 
-        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
+        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
           <div
             style={{
               display: 'grid',
@@ -227,8 +290,15 @@ export function About() {
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="fm-tag">{ab.badge}</span>
-              <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 800, lineHeight: 1.15, color: 'var(--fm-text)', marginBottom: 20 }}>
+              <span className="ref-eyebrow">{ab.badge}</span>
+              <h2
+                className="ref-section-title"
+                style={{
+                  fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
+                  lineHeight: 1.05,
+                  margin: '18px 0 20px',
+                }}
+              >
                 {ab.heading.split('Brands Grow').length > 1
                   ? <>{ab.heading.split('Brands Grow')[0]}<span className="fm-gold">Brands Grow</span></>
                   : ab.heading}
@@ -294,8 +364,49 @@ export function About() {
       </section>
 
       {/* Process */}
-      <section id="process" style={{ padding: '100px 0', background: 'var(--fm-bg)' }}>
-        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
+      <section
+        id="process"
+        style={{
+          padding: '110px 0',
+          background: 'var(--fm-bg)',
+          position: 'relative',
+          overflow: 'hidden',
+          borderTop: '1px solid var(--fm-border2)',
+        }}
+      >
+        {/* Process Background Texture (horizontal beam) */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src={aboutProcessBackground}
+            alt=""
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              opacity: 0.48,
+              filter: 'brightness(0.8) contrast(1.18)',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background:
+                'linear-gradient(to bottom, var(--fm-bg) 0%, rgba(5, 5, 5, 0.42) 22%, rgba(5, 5, 5, 0.58) 78%, var(--fm-bg) 100%), radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.04) 0%, rgba(5, 5, 5, 0.45) 85%)',
+            }}
+          />
+        </div>
+
+        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -303,107 +414,22 @@ export function About() {
             transition={{ duration: 0.7 }}
             style={{ textAlign: 'center', marginBottom: 72 }}
           >
-            <span className="fm-tag">How It Works</span>
+            <span className="ref-eyebrow" style={{ justifyContent: 'center' }}>How It Works</span>
             <h2
+              className="ref-section-title"
               style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: 'clamp(2rem, 4vw, 3rem)',
-                fontWeight: 800,
-                lineHeight: 1.15,
-                color: 'var(--fm-text)',
-                marginBottom: 16,
+                margin: '18px auto 14px',
+                fontSize: 'clamp(2.4rem, 4.5vw, 3.6rem)',
               }}
             >
               Our <span className="fm-gold">Process</span>
             </h2>
-            <p style={{ fontSize: '1.05rem', color: 'var(--fm-muted)', maxWidth: 520, margin: '0 auto' }}>
+            <p className="ref-section-copy" style={{ margin: '0 auto', maxWidth: 520 }}>
               From our first call to a thriving campaign — here's how we make it happen.
             </p>
           </motion.div>
 
-          <div style={{ position: 'relative' }}>
-            {/* Connector Line */}
-            <div className="fm-process-line" />
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)',
-                gap: 24,
-              }}
-            >
-              {steps.map((step, i) => (
-                <motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.6, delay: i * 0.12 }}
-                  style={{
-                    textAlign: 'center',
-                    padding: '40px 20px 32px',
-                    position: 'relative',
-                  }}
-                >
-                  {/* Step Number */}
-                  <div
-                    style={{
-                      fontFamily: 'var(--ff-display)',
-                      fontSize: '3rem',
-                      fontWeight: 900,
-                      background: 'linear-gradient(135deg, var(--fm-gold), var(--fm-gold-lt))',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      lineHeight: 1,
-                      marginBottom: 20,
-                      display: 'inline-block',
-                      position: 'relative',
-                    }}
-                  >
-                    {step.num}
-                    {/* Connector Dot */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: -22,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        width: 14,
-                        height: 14,
-                        borderRadius: '50%',
-                        background: 'linear-gradient(135deg, var(--fm-gold), var(--fm-gold-lt))',
-                        boxShadow: '0 0 16px rgba(201,168,76,0.5)',
-                        border: '2px solid var(--fm-bg)',
-                      }}
-                    />
-                  </div>
-
-                  <h3
-                    style={{
-                      fontFamily: 'var(--ff-display)',
-                      fontSize: '1.05rem',
-                      fontWeight: 700,
-                      color: 'var(--fm-text)',
-                      marginBottom: 10,
-                      marginTop: 28,
-                    }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: '0.875rem',
-                      color: 'var(--fm-muted)',
-                      lineHeight: 1.65,
-                    }}
-                  >
-                    {step.desc}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          <AboutProcessCards />
         </div>
       </section>
 

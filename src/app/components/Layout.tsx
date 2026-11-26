@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router';
 import { useEffect } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { Chatbot } from './Chatbot';
 
 // ── JSON-LD LocalBusiness schema (injected once) ──────────────────────────────
 // Update the "url" field to your real deployed domain when live.
@@ -73,6 +74,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Chatbot />
     </div>
   );
 }

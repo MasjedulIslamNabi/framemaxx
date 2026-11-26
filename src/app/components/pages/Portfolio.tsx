@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { ExternalLink, ArrowRight, Tag } from 'lucide-react';
 import { useResponsive } from '../useResponsive';
@@ -26,25 +27,20 @@ export function Portfolio() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto' }}
           >
-            <span className="fm-tag">Our Work</span>
+            <span className="ref-eyebrow" style={{ justifyContent: 'center' }}>Our Work</span>
             <h1
+              className="ref-section-title"
               style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: '-1.5px',
-                color: 'var(--fm-text)',
-                marginBottom: 20,
+                margin: '22px auto 20px',
+                fontSize: 'clamp(3rem, 6vw, 4.8rem)',
+                lineHeight: 0.95,
               }}
             >
               Case <span className="fm-gold">Studies</span>
             </h1>
             <p
+              className="ref-section-copy"
               style={{
-                fontSize: '1.1rem',
-                color: 'var(--fm-muted)',
-                lineHeight: 1.7,
                 maxWidth: 560,
                 margin: '0 auto',
               }}
@@ -183,6 +179,30 @@ export function Portfolio() {
               ))}
             </div>
           )}
+
+          {/* Explore Posts Banner */}
+          <div style={{ marginTop: 70, textAlign: 'center' }}>
+            <Link
+              to="/posts"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 12,
+                padding: '14px 28px',
+                borderRadius: 9999,
+                background: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid var(--fm-border2)',
+                color: 'var(--fm-text)',
+                fontSize: '0.92rem',
+                fontWeight: 600,
+                textDecoration: 'none',
+                transition: 'all 0.25s ease',
+              }}
+            >
+              <span>Looking for Social Media Posters & Ad Creatives?</span>
+              <span style={{ color: 'var(--fm-gold)', fontWeight: 700 }}>Explore Posts →</span>
+            </Link>
+          </div>
         </div>
       </section>
 

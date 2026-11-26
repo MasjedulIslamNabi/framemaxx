@@ -1,248 +1,184 @@
-import { Link } from 'react-router';
-import { Mail, MessageCircle, Instagram, Facebook } from 'lucide-react';
-import { LogoMark } from './LogoMark';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 
-const serviceLinks = [
-  { label: 'Videography', to: '/services#videography' },
-  { label: 'Ad Creation', to: '/services#ads' },
-  { label: 'Social Media', to: '/services#social' },
-  { label: 'Web Development', to: '/services#web' },
-  { label: 'Logo Design', to: '/services#logo' },
+const indexLinks = [
+  { label: 'Services', to: '/services' },
+  { label: 'Work', to: '/portfolio' },
+  { label: 'Posts', to: '/posts' },
+  { label: 'About', to: '/about' },
 ];
 
-const companyLinks = [
-  { label: 'About Us', to: '/about' },
-  { label: 'Our Process', to: '/about#process' },
-  { label: 'FAQ', to: '/#faq' },
-  { label: 'Contact', to: '/contact' },
+const socialLinks = [
+  { label: 'Instagram', href: 'https://www.instagram.com/frame_maxx/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61576426256030' },
 ];
 
-export function Footer() {
-  const year = new Date().getFullYear();
+function HomeAnimatedWordmark() {
+  const reduceMotion = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canClick, setCanClick] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start end', 'end end'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 26,
+    stiffness: 110,
+    mass: 0.4,
+    restDelta: 0.001,
+  });
+
+  // Full-page dark luxury cover rises from bottom to top fast ("end to first")
+  const coverY = useTransform(smoothProgress, [0.02, 0.45], ['100%', '0%']);
+  const coverOpacity = useTransform(smoothProgress, [0.02, 0.25], [0, 1]);
+
+  // Combined stage (FRAMEMAXX + Contact Now button) rises smoothly from bottom resting to exact middle
+  const stageY = useTransform(smoothProgress, [0.05, 0.62], ['28vh', '0vh']);
+  const wordmarkScale = useTransform(smoothProgress, [0.08, 0.65], [0.96, 1.04]);
+
+  // "Contact Now" button reveals fast below wordmark and locks together in exact middle
+  const buttonY = useTransform(smoothProgress, [0.35, 0.65], [26, 0]);
+  const buttonOpacity = useTransform(smoothProgress, [0.35, 0.60], [0, 1]);
+  const buttonScale = useTransform(smoothProgress, [0.35, 0.65], [0.92, 1]);
+
+  useEffect(() => {
+    const unsub = smoothProgress.on('change', (v) => {
+      setCanClick(v > 0.4);
+    });
+    return () => unsub();
+  }, [smoothProgress]);
+
+  if (reduceMotion) {
+    return (
+      <div className="ref-footer-inner">
+        <div className="ref-footer-wordmark" aria-label="FrameMaxx">
+          FRAMEMAXX
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <footer
-      style={{
-        background: '#0a0a0a',
-        borderTop: '1px solid var(--fm-border2)',
-        padding: '72px 0 0',
-      }}
-    >
-      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '0 24px' }}>
-        {/* Top Row */}
-        <div
+    <div className="ref-footer-wordmark-track" ref={trackRef}>
+      <div
+        className="ref-footer-wordmark-sticky"
+        style={{ pointerEvents: canClick ? 'auto' : 'none' }}
+      >
+        {/* Full-page cover that elevates up from bottom to top ("full page cover it end to first") */}
+        <motion.div
+          className="ref-footer-fullpage-curtain"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: 48,
-            paddingBottom: 56,
-            borderBottom: '1px solid var(--fm-border2)',
+            y: coverY,
+            opacity: coverOpacity,
+            willChange: 'transform, opacity',
           }}
         >
-          {/* Brand */}
-          <div style={{ gridColumn: 'span 1' }}>
-            <Link
-              to="/"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                textDecoration: 'none',
-                marginBottom: 16,
-              }}
-            >
-              {/* Logo */}
-              <LogoMark size={38} />
-              <span
-                style={{
-                  fontFamily: 'var(--ff-display)',
-                  fontSize: '1.25rem',
-                  fontWeight: 800,
-                  color: 'var(--fm-slt)',
-                }}
-              >
-                Frame<span className="fm-gold">Maxx</span>
-              </span>
-            </Link>
-            <p
-              style={{
-                fontSize: '0.875rem',
-                color: 'var(--fm-muted)',
-                lineHeight: 1.7,
-                maxWidth: 240,
-              }}
-            >
-              Innovative marketing solutions for the next generation of brands. Let's scale together.
-            </p>
+          <div className="ref-footer-takeover-glow" aria-hidden="true" />
+        </motion.div>
 
-            {/* Social */}
-            <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-              <a
-                href="https://www.instagram.com/frame_maxx/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fm-social-btn"
-                aria-label="Instagram"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61576426256030"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fm-social-btn"
-                aria-label="Facebook"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://wa.me/8801816730348"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fm-social-btn"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle size={18} />
-              </a>
-              <a
-                href="mailto:framemaxx26@gmail.com"
-                className="fm-social-btn"
-                aria-label="Email"
-              >
-                <Mail size={18} />
-              </a>
+        {/* The single, only FRAMEMAXX + Contact Now stage — ends exactly in the middle */}
+        <motion.div
+          className="ref-footer-wordmark-stage"
+          style={{
+            y: stageY,
+            willChange: 'transform',
+          }}
+        >
+          <motion.div
+            className="ref-footer-wordmark ref-footer-wordmark--animated"
+            style={{
+              scale: wordmarkScale,
+              willChange: 'transform',
+            }}
+            aria-label="FrameMaxx"
+          >
+            FRAMEMAXX
+          </motion.div>
+
+          <motion.div
+            className="ref-footer-takeover-action"
+            style={{
+              y: buttonY,
+              opacity: buttonOpacity,
+              scale: buttonScale,
+              willChange: 'transform, opacity',
+            }}
+          >
+            <Link to="/contact" className="ref-footer-contact-now-btn">
+              <span>Contact Now</span>
+              <ArrowRight size={20} />
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+export function Footer() {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
+  return (
+    <footer className={`ref-footer${isHome ? ' ref-footer--home' : ''}`}>
+      <div className="ref-footer-inner">
+        <div className="ref-footer-directory">
+          <div className="ref-footer-column">
+            <span className="ref-footer-label">Index</span>
+            <nav>
+              {indexLinks.map((link) => (
+                <Link key={link.to} to={link.to}>{link.label}</Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="ref-footer-column">
+            <span className="ref-footer-label">Social</span>
+            <div>
+              {socialLinks.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                color: 'var(--fm-gold)',
-                marginBottom: 20,
-              }}
-            >
-              Services
-            </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              {serviceLinks.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="fm-footer-link">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="ref-footer-column">
+            <span className="ref-footer-label">Contact</span>
+            <div>
+              <a href="mailto:framemaxx26@gmail.com">framemaxx26@gmail.com</a>
+              <a href="tel:+8801816730348">+880 181 673 0348</a>
+            </div>
           </div>
 
-          {/* Company */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                color: 'var(--fm-gold)',
-                marginBottom: 20,
-              }}
-            >
-              Company
-            </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              {companyLinks.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="fm-footer-link">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4
-              style={{
-                fontFamily: 'var(--ff-display)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                letterSpacing: '2px',
-                textTransform: 'uppercase',
-                color: 'var(--fm-gold)',
-                marginBottom: 20,
-              }}
-            >
-              Contact
-            </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              <li>
-                <a href="mailto:framemaxx26@gmail.com" className="fm-footer-link">
-                  framemaxx26@gmail.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/8801816730348"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fm-footer-link"
-                >
-                  WhatsApp Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/frame_maxx/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fm-footer-link"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.facebook.com/profile.php?id=61576426256030"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="fm-footer-link"
-                >
-                  Facebook
-                </a>
-              </li>
-            </ul>
+          <div className="ref-footer-column">
+            <span className="ref-footer-label">Based in</span>
+            <div>
+              <span>Dhaka, BD · Worldwide</span>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Row */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 12,
-            padding: '24px 0',
-          }}
-        >
-          <p style={{ fontSize: '0.82rem', color: 'var(--fm-dim)' }}>
-            © {year} FrameMaxx. All rights reserved.
-          </p>
-          <p style={{ fontSize: '0.82rem', color: 'var(--fm-dim)' }}>
-            Built to help brands grow —{' '}
-            <span className="fm-gold" style={{ fontWeight: 600 }}>
-              Let's scale together.
-            </span>
-          </p>
+        <div className="ref-footer-meta">
+          <span>© {new Date().getFullYear()} FrameMaxx</span>
+          <Link to="/contact">Start a project</Link>
         </div>
       </div>
+
+      {/* Exactly ONE "FRAMEMAXX" Wordmark: animated on Home, static on other pages */}
+      {isHome ? (
+        <HomeAnimatedWordmark />
+      ) : (
+        <div className="ref-footer-inner">
+          <div className="ref-footer-wordmark" aria-label="FrameMaxx">
+            FRAMEMAXX
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
